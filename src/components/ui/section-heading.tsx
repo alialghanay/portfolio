@@ -17,7 +17,7 @@ export default function SectionHeading({
   eyebrow,
   title,
   description,
-  align = "center",
+  align = "start",
   as: Heading = "h2",
   className,
 }: SectionHeadingProps) {

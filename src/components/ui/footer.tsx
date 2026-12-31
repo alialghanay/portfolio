@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/lib/utils/i18n/navigation";
@@ -23,20 +24,15 @@ const Footer = () => {
   };
 
   return (
-    <footer className="border-t border-border bg-muted/30">
-      <div className="max-w-6xl mx-auto px-6 py-12">
+    <footer className="border-t border-border bg-muted/30 px-6">
+      <div className="max-w-6xl mx-auto py-12">
         <div className="flex flex-col items-center gap-8 lg:flex-row lg:items-start lg:justify-between">
           <div className="text-center lg:text-start">
             <Link
               href={hrefFor("#home")}
               className="inline-flex items-center gap-2.5 rounded-md font-heading text-lg font-bold text-foreground outline-none transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span
-                aria-hidden="true"
-                className="grid size-8 place-items-center rounded-lg bg-foreground text-xs text-background"
-              >
-                AA
-              </span>
+              <Image src="/avatar.jpg" alt="" width={36} height={36} className="size-9 rounded-full" />
               {tCommon("shortName")}
             </Link>
             <p className="mt-2 max-w-xs text-sm text-muted-foreground">

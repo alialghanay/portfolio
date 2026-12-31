@@ -65,6 +65,7 @@ export default async function RootLayout({
       dir={locale === "ar" ? "rtl" : "ltr"}
       suppressHydrationWarning
       className="scroll-smooth"
+      data-scroll-behavior="smooth"
     >
       <body
         className={`${archivo.variable} ${spaceGrotesk.variable} ${plexArabic.variable} antialiased`}

@@ -12,9 +12,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <main id="main">
       <HeroSection />
-      <Projects />
-      <Experience />
       <About />
+      <Experience />
+      <Projects />
       <Certifications />
       <NotesTeaser />
       <Contact />
