@@ -24,6 +24,9 @@ import "katex/dist/katex.min.css";
 
 const NOTES_DIR = path.join(process.cwd(), "notes");
 
+// `page.ar.html` is the Arabic version of `page.html`, not a page of its own.
+const LOCALE_VARIANT = new RegExp(`\\.(${routing.locales.join("|")})\\.html$`);
+
 function collectSlugs(dir: string, base = dir): string[][] {
   if (!existsSync(dir)) return [];
   const slugs: string[][] = [];
@@ -31,7 +34,7 @@ function collectSlugs(dir: string, base = dir): string[][] {
     const fullPath = path.join(dir, entry);
     if (statSync(fullPath).isDirectory()) {
       slugs.push(...collectSlugs(fullPath, base));
-    } else if (entry.endsWith(".html")) {
+    } else if (entry.endsWith(".html") && !LOCALE_VARIANT.test(entry)) {
       const rel = path.relative(base, fullPath).split(path.sep).join("/");
       slugs.push(rel.replace(/\.html$/, "").split("/"));
     }
@@ -43,8 +46,10 @@ function loadFragment(slug: string[] | undefined, locale: string): string | unde
   const rel = !slug || slug.length === 0 ? undefined : slug.join("/");
   if (!rel) return undefined;
 
-  const filePath = path.join(NOTES_DIR, `${rel}.html`);
-  if (!filePath.startsWith(NOTES_DIR) || !existsSync(filePath)) return undefined;
+  const filePath = [`${rel}.${locale}.html`, `${rel}.html`]
+    .map((file) => path.join(NOTES_DIR, file))
+    .find((file) => file.startsWith(NOTES_DIR) && existsSync(file));
+  if (!filePath) return undefined;
 
   const html = readFileSync(filePath, "utf8");
   return html.replace(/href="\/(?!\/)/g, `href="/${locale}/notes/`);
@@ -65,7 +70,7 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata" });
   const manifest = loadManifest();
-  const tree = manifest ? buildNotesTree(manifest, t("notesTitle")) : null;
+  const tree = manifest ? buildNotesTree(manifest, t("notesTitle"), locale) : null;
   const activeNode = tree ? findNodeBySlug(tree, slug ?? []) : null;
   const title = activeNode?.title ? `${activeNode.title} | ${t("notesTitle")}` : t("notesTitle");
 
@@ -87,7 +92,7 @@ export default async function NotesPage({
   const html = loadFragment(slug, locale);
 
   const manifest = loadManifest();
-  const tree = manifest ? buildNotesTree(manifest, t("title")) : null;
+  const tree = manifest ? buildNotesTree(manifest, t("title"), locale) : null;
   const activeNode = tree ? findNodeBySlug(tree, slug ?? []) : null;
   const breadcrumbs = tree ? getBreadcrumbs(tree, slug ?? []) : [];
   const title = activeNode?.title ?? t("title");

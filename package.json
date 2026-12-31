@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "notes:build": "node ../octospace/packages/cli/dist/bin.js migrate notion docs/notion_notes content && node ../octospace/packages/cli/dist/bin.js build content notes --base-url /notes-assets/ && rm -rf public/notes-assets && cp -R notes/assets public/notes-assets"
+    "notes:build": "node ../octospace/packages/cli/dist/bin.js migrate notion docs/notion_notes content && node scripts/bachelor/build.mjs && node ../octospace/packages/cli/dist/bin.js build content notes --base-url /notes-assets/ && rm -rf public/notes-assets && cp -R notes/assets public/notes-assets"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.1.1",

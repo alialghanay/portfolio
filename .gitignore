@@ -44,6 +44,9 @@ next-env.d.ts
 /docs/notion_notes
 /docs/notion_notes/**
 
+# raw university pages saved by scripts/collect_uot_program.py
+/docs/uot-program.json
+
 # octospace notes pipeline (generated)
 /content
 /notes

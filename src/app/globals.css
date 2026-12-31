@@ -228,6 +228,11 @@
   .notes-content td {
     @apply border border-border px-3 py-2 text-start;
   }
+  /* `plaintext` above would push codes and numbers to the left of an Arabic
+     table, away from their column headings. */
+  [dir="rtl"] .notes-content :is(td, th) {
+    text-align: right;
+  }
   .notes-content th {
     @apply bg-muted font-semibold;
   }
