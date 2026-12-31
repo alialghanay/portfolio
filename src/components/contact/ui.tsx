@@ -17,6 +17,7 @@ import {
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Mail, Phone, MapPin, Loader2, CheckCircle2, AlertCircle, Send } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/ui/section-heading";
 import SocialLinks from "@/components/ui/social-links";
@@ -48,9 +49,10 @@ const Contact = () => {
   // Email and phone are LTR values; the `dir="ltr"` span in the row keeps
   // them readable inside the Arabic layout.
   const contactRows = [
-    { Icon: Mail, label: t("email"), value: "alialghanay@gmail.com", href: "mailto:alialghanay@gmail.com", ltr: true },
-    { Icon: Phone, label: t("phone"), value: "+218 91 865 3414", href: "tel:+218918653414", ltr: true },
-    { Icon: MapPin, label: t("location"), value: t("locationValue"), href: null, ltr: false },
+    { Icon: Mail, label: t("email"), value: "alialghanay@gmail.com", href: "mailto:alialghanay@gmail.com", whatsapp: null, ltr: true },
+    { Icon: Phone, label: t("phoneLibya"), value: "+218 91 865 3414", href: "tel:+218918653414", whatsapp: "https://wa.me/218918653414", ltr: true },
+    { Icon: Phone, label: t("phoneMalta"), value: "+356 9913 2860", href: "tel:+35699132860", whatsapp: null, ltr: true },
+    { Icon: MapPin, label: t("location"), value: t("locationValue"), href: null, whatsapp: null, ltr: false },
   ];
 
   const form = useForm<FormValues>({
@@ -110,7 +112,7 @@ const Contact = () => {
             </div>
 
             <ul className="space-y-3">
-              {contactRows.map(({ Icon, label, value, href, ltr }) => {
+              {contactRows.map(({ Icon, label, value, href, whatsapp, ltr }) => {
                 const body = (
                   <>
                     <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
@@ -123,16 +125,27 @@ const Contact = () => {
                   </>
                 );
                 return (
-                  <li key={label}>
+                  <li key={label} className="flex items-stretch gap-2">
                     {href ? (
                       <a
                         href={href}
-                        className="flex items-center gap-4 rounded-2xl border border-border bg-card p-3 transition-colors outline-none hover:border-accent/40 focus-visible:ring-2 focus-visible:ring-ring"
+                        className="flex min-w-0 flex-1 items-center gap-4 rounded-2xl border border-border bg-card p-3 transition-colors outline-none hover:border-accent/40 focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         {body}
                       </a>
                     ) : (
-                      <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-3">{body}</div>
+                      <div className="flex min-w-0 flex-1 items-center gap-4 rounded-2xl border border-border bg-card p-3">{body}</div>
+                    )}
+                    {whatsapp && (
+                      <a
+                        href={whatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t("whatsappAria")}
+                        className="grid w-14 shrink-0 place-items-center rounded-2xl border border-border bg-card text-emerald-600 transition-colors outline-none hover:border-emerald-500/50 hover:bg-emerald-500/10 focus-visible:ring-2 focus-visible:ring-ring dark:text-emerald-400"
+                      >
+                        <FaWhatsapp className="size-6" aria-hidden="true" />
+                      </a>
                     )}
                   </li>
                 );

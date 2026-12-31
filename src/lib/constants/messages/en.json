@@ -92,8 +92,8 @@
       "note": "Paused for overseas scholarship — completed 2 taught semesters."
     },
     "bachelors": {
-      "degree": "Bachelor of Science in Software Engineering",
-      "school": "University of Tripoli, Faculty of Information Technology · Grade: 71.7%"
+      "degree": "Bachelor's Degree in Information Technology, Major in Software Engineering",
+      "school": "University of Tripoli, Faculty of Information Technology"
     }
   },
   "Certifications": {
@@ -126,7 +126,9 @@
     "talkTitle": "Let's talk",
     "talkBody": "I'm open to freelance projects, full-time opportunities, and interesting collaborations.",
     "email": "Email",
-    "phone": "Phone",
+    "phoneLibya": "Phone (Libya)",
+    "phoneMalta": "Phone (Malta)",
+    "whatsappAria": "Chat on WhatsApp (opens in a new tab)",
     "location": "Location",
     "locationValue": "Tripoli, Libya",
     "follow": "Follow me",
