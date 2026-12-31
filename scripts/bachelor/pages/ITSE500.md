@@ -4,6 +4,8 @@ This page is the full story of the project, shortened from our Arabic graduation
 
 **Source code:** [github.com/alialghanay/cps](https://github.com/alialghanay/cps), open for anyone to use.
 
+**Full report:** [Download the graduation report (PDF in Arabic, 232 pages, 11.6 MB)](/notes-assets/{{files}}/CPS-Report.pdf). Personal details in some screenshots are hidden.
+
 | At a glance | |
 | --- | --- |
 | Client | Pathology department, Tripoli Central Hospital |
@@ -50,9 +52,9 @@ Each person sees only what their role allows.
 | Specialist and consultant | The same, plus approve or reject diagnoses and assign files to an SHO or data entry clerk |
 | Administrator | All of the above, plus manage doctors, staff, medical facilities and accounts |
 
-Everyone can sign in and out, reset a password and print reports. The requirements also include speech-to-text for staff, so that a doctor can dictate notes and correct the text before saving it.
+Everyone can sign in and out, reset a password and print reports. The staff app also has a speech-to-text tool, so a doctor can dictate notes and correct the text before saving it.
 
-![What a patient can do: send feedback, follow the sample, view their own data](bachelor/semester-8/itse500/patient-use-cases.png)
+![What a patient can do: send feedback, follow the sample, view their own data]({{files}}/patient-use-cases.png)
 
 *Patient use cases: send feedback, follow the sample's progress and view their own data.*
 
@@ -67,7 +69,7 @@ Everyone can sign in and out, reset a password and print reports. The requiremen
 
 The patient watches the same journey in the phone app as four stages: sample received, being diagnosed, waiting for approval, ready to download.
 
-![Activity diagram of the patient's path from signing in to saving the report](bachelor/semester-8/itse500/patient-flow.png)
+![Activity diagram of the patient's path from signing in to saving the report]({{files}}/patient-flow.png)
 
 *Activity diagram: the patient signs in, sees their details, and downloads the report once it is ready.*
 
@@ -134,7 +136,11 @@ Body systems contain organs, and organs contain sub-organs. Fluid (cytology) sam
 - **Enquiries:** the patient list, where files are added, edited, assigned and followed.
 - **Diagnosis:** sample details, findings and approval.
 
-![Empty form for adding a new patient file](bachelor/semester-8/itse500/new-file-form.png)
+![Home screen of the staff web app]({{files}}/staff-dashboard.png)
+
+*The home screen: recent medical reports and charts of file status. Patient details are hidden.*
+
+![Empty form for adding a new patient file]({{files}}/new-file-form.png)
 
 *Adding a new file: personal details first, then clinical data.*
 
@@ -144,9 +150,9 @@ Body systems contain organs, and organs contain sub-organs. Fluid (cytology) sam
 - See personal details and the four stages of the report.
 - Open the final report and download it as a PDF.
 
-![Sign-in screen of the patient app](bachelor/semester-8/itse500/patient-app-login.png)
+![Home screen of the patient app]({{files}}/patient-app-home.png)
 
-*The sign-in screen of the patient app.*
+*The home screen of the patient app, with the four stages of the report.*
 
 ## Testing
 

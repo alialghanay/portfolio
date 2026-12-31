@@ -24,11 +24,19 @@ export interface NotesNode {
   children: NotesNode[];
 }
 
-const MANIFEST_PATH = path.join(process.cwd(), "content", "migration-manifest.json");
+// The Notion manifest exists only where the pipeline has run; the bachelor's one
+// is committed. Either can be missing.
+const MANIFEST_PATHS = [
+  path.join(process.cwd(), "content", "migration-manifest.json"),
+  path.join(process.cwd(), "notes", "bachelor-manifest.json"),
+];
 
 export function loadManifest(): MigrationManifest | null {
-  if (!existsSync(MANIFEST_PATH)) return null;
-  return JSON.parse(readFileSync(MANIFEST_PATH, "utf8")) as MigrationManifest;
+  const manifests = MANIFEST_PATHS.filter((file) => existsSync(file)).map(
+    (file) => JSON.parse(readFileSync(file, "utf8")) as MigrationManifest
+  );
+  if (manifests.length === 0) return null;
+  return { generatedFiles: manifests.flatMap((manifest) => manifest.generatedFiles) };
 }
 
 function humanizeSegment(segment: string): string {

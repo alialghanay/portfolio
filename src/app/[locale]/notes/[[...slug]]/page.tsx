@@ -52,7 +52,7 @@ function loadFragment(slug: string[] | undefined, locale: string): string | unde
   if (!filePath) return undefined;
 
   const html = readFileSync(filePath, "utf8");
-  return html.replace(/href="\/(?!\/)/g, `href="/${locale}/notes/`);
+  return html.replace(/href="\/(?!\/|notes-assets\/)/g, `href="/${locale}/notes/`);
 }
 
 export function generateStaticParams() {

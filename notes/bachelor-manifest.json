@@ -1,0 +1,587 @@
+{
+  "generatedFiles": [
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor.md",
+      "title": "The Apprentice's Ledger",
+      "titles": {
+        "en": "The Apprentice's Ledger",
+        "ar": "دفتر البدايات"
+      },
+      "slug": "bachelor",
+      "order": 1
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-i-the-first-sparks.md",
+      "title": "Volume I: The First Sparks",
+      "titles": {
+        "en": "Volume I: The First Sparks",
+        "ar": "المجلد الأول: الشرارات الأولى"
+      },
+      "slug": "volume-i-the-first-sparks",
+      "order": 2
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-i-the-first-sparks/itar111.md",
+      "title": "Arabic Language I",
+      "titles": {
+        "en": "Arabic Language I",
+        "ar": "لغة عربية 1"
+      },
+      "slug": "itar111",
+      "order": 3
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-i-the-first-sparks/itel111.md",
+      "title": "English Language I",
+      "titles": {
+        "en": "English Language I",
+        "ar": "لغة إنجليزية 1"
+      },
+      "slug": "itel111",
+      "order": 4
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-i-the-first-sparks/itgs111.md",
+      "title": "Introduction to Information Technology",
+      "titles": {
+        "en": "Introduction to Information Technology",
+        "ar": "مقدمة في تقنية المعلومات"
+      },
+      "slug": "itgs111",
+      "order": 5
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-i-the-first-sparks/itgs113.md",
+      "title": "Problem Solving Techniques",
+      "titles": {
+        "en": "Problem Solving Techniques",
+        "ar": "تقنيات حل المشاكل"
+      },
+      "slug": "itgs113",
+      "order": 6
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-i-the-first-sparks/itmm111.md",
+      "title": "Mathematics I",
+      "titles": {
+        "en": "Mathematics I",
+        "ar": "رياضة 1"
+      },
+      "slug": "itmm111",
+      "order": 7
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-i-the-first-sparks/itph111.md",
+      "title": "Physics (Electronic and Magnetic)",
+      "titles": {
+        "en": "Physics (Electronic and Magnetic)",
+        "ar": "فيزياء"
+      },
+      "slug": "itph111",
+      "order": 8
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-ii-the-shape-of-systems.md",
+      "title": "Volume II: The Shape of Systems",
+      "titles": {
+        "en": "Volume II: The Shape of Systems",
+        "ar": "المجلد الثاني: ملامح الأنظمة"
+      },
+      "slug": "volume-ii-the-shape-of-systems",
+      "order": 9
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-ii-the-shape-of-systems/itgs124.md",
+      "title": "System Analysis and Design",
+      "titles": {
+        "en": "System Analysis and Design",
+        "ar": "تحليل وتصميم نظم"
+      },
+      "slug": "itgs124",
+      "order": 10
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-ii-the-shape-of-systems/itgs126.md",
+      "title": "Logic Circuits",
+      "titles": {
+        "en": "Logic Circuits",
+        "ar": "الدوائر المنطقية"
+      },
+      "slug": "itgs126",
+      "order": 11
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-ii-the-shape-of-systems/itmm122.md",
+      "title": "Mathematics II",
+      "titles": {
+        "en": "Mathematics II",
+        "ar": "رياضة 2"
+      },
+      "slug": "itmm122",
+      "order": 12
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-ii-the-shape-of-systems/itgs122.md",
+      "title": "Introduction to Programming",
+      "titles": {
+        "en": "Introduction to Programming",
+        "ar": "مقدمة في البرمجة"
+      },
+      "slug": "itgs122",
+      "order": 13
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-ii-the-shape-of-systems/itar121.md",
+      "title": "Arabic Language II",
+      "titles": {
+        "en": "Arabic Language II",
+        "ar": "لغة عربية 2"
+      },
+      "slug": "itar121",
+      "order": 14
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-iii-the-order-beneath-the-code.md",
+      "title": "Volume III: The Order Beneath the Code",
+      "titles": {
+        "en": "Volume III: The Order Beneath the Code",
+        "ar": "المجلد الثالث: النظام الكامن تحت الشيفرة"
+      },
+      "slug": "volume-iii-the-order-beneath-the-code",
+      "order": 15
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-iii-the-order-beneath-the-code/itst111.md",
+      "title": "Introduction to Statistics and Probability",
+      "titles": {
+        "en": "Introduction to Statistics and Probability",
+        "ar": "مبادئ الإحصاء والاحتمالات"
+      },
+      "slug": "itst111",
+      "order": 16
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-iii-the-order-beneath-the-code/itgs211.md",
+      "title": "Object-Oriented Programming",
+      "titles": {
+        "en": "Object-Oriented Programming",
+        "ar": "البرمجة الشيئية"
+      },
+      "slug": "itgs211",
+      "order": 17
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-iii-the-order-beneath-the-code/itgs213.md",
+      "title": "Introduction to Software Engineering",
+      "titles": {
+        "en": "Introduction to Software Engineering",
+        "ar": "مقدمة في هندسة البرمجيات"
+      },
+      "slug": "itgs213",
+      "order": 18
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-iii-the-order-beneath-the-code/itel121.md",
+      "title": "English Language II",
+      "titles": {
+        "en": "English Language II",
+        "ar": "لغة إنجليزية 2"
+      },
+      "slug": "itel121",
+      "order": 19
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-iii-the-order-beneath-the-code/itgs217.md",
+      "title": "Discrete Structures",
+      "titles": {
+        "en": "Discrete Structures",
+        "ar": "التراكيب المنفصلة"
+      },
+      "slug": "itgs217",
+      "order": 20
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-iii-the-order-beneath-the-code/itgs220.md",
+      "title": "Data Structures",
+      "titles": {
+        "en": "Data Structures",
+        "ar": "تراكيب بيانات"
+      },
+      "slug": "itgs220",
+      "order": 21
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-iii-the-order-beneath-the-code/itgs223.md",
+      "title": "Computer Architecture",
+      "titles": {
+        "en": "Computer Architecture",
+        "ar": "معمارية الحاسوب"
+      },
+      "slug": "itgs223",
+      "order": 22
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-iv-the-threads-of-connection.md",
+      "title": "Volume IV: The Threads of Connection",
+      "titles": {
+        "en": "Volume IV: The Threads of Connection",
+        "ar": "المجلد الرابع: خيوط الاتصال"
+      },
+      "slug": "volume-iv-the-threads-of-connection",
+      "order": 23
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-iv-the-threads-of-connection/itgs215.md",
+      "title": "Introduction to Networking",
+      "titles": {
+        "en": "Introduction to Networking",
+        "ar": "مقدمة في الشبكات"
+      },
+      "slug": "itgs215",
+      "order": 24
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-iv-the-threads-of-connection/itgs219.md",
+      "title": "Numerical Methods",
+      "titles": {
+        "en": "Numerical Methods",
+        "ar": "التحليل العددي"
+      },
+      "slug": "itgs219",
+      "order": 25
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-iv-the-threads-of-connection/itgs226.md",
+      "title": "Introduction to Internet Programming",
+      "titles": {
+        "en": "Introduction to Internet Programming",
+        "ar": "مقدمة في برمجة الإنترنت"
+      },
+      "slug": "itgs226",
+      "order": 26
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-iv-the-threads-of-connection/itgs222.md",
+      "title": "Foundations of Information Systems",
+      "titles": {
+        "en": "Foundations of Information Systems",
+        "ar": "أساسيات نظم المعلومات"
+      },
+      "slug": "itgs222",
+      "order": 27
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-iv-the-threads-of-connection/itgs228.md",
+      "title": "Introduction to Databases",
+      "titles": {
+        "en": "Introduction to Databases",
+        "ar": "مقدمة في قواعد البيانات"
+      },
+      "slug": "itgs228",
+      "order": 28
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-iv-the-threads-of-connection/itgs304.md",
+      "title": "Scientific Writing",
+      "titles": {
+        "en": "Scientific Writing",
+        "ar": "الكتابة العلمية"
+      },
+      "slug": "itgs304",
+      "order": 29
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-v-the-discipline-of-the-craft.md",
+      "title": "Volume V: The Discipline of the Craft",
+      "titles": {
+        "en": "Volume V: The Discipline of the Craft",
+        "ar": "المجلد الخامس: انضباط الصنعة"
+      },
+      "slug": "volume-v-the-discipline-of-the-craft",
+      "order": 30
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-v-the-discipline-of-the-craft/itse311.md",
+      "title": "Software Requirements Analysis",
+      "titles": {
+        "en": "Software Requirements Analysis",
+        "ar": "تحليل متطلبات برمجيات"
+      },
+      "slug": "itse311",
+      "order": 31
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-v-the-discipline-of-the-craft/itgs303.md",
+      "title": "IT Project Management",
+      "titles": {
+        "en": "IT Project Management",
+        "ar": "إدارة مشاريع تقنية المعلومات"
+      },
+      "slug": "itgs303",
+      "order": 32
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-v-the-discipline-of-the-craft/itgs301.md",
+      "title": "Algorithms Design and Analysis",
+      "titles": {
+        "en": "Algorithms Design and Analysis",
+        "ar": "تحليل وتصميم الخوارزميات"
+      },
+      "slug": "itgs301",
+      "order": 33
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-v-the-discipline-of-the-craft/itse322.md",
+      "title": "Modern Programming Language (Advanced Java)",
+      "titles": {
+        "en": "Modern Programming Language (Advanced Java)",
+        "ar": "لغة برمجة حديثة (جافا متقدمة)"
+      },
+      "slug": "itse322",
+      "order": 34
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-v-the-discipline-of-the-craft/itgs302.md",
+      "title": "Operating Systems",
+      "titles": {
+        "en": "Operating Systems",
+        "ar": "نظم التشغيل"
+      },
+      "slug": "itgs302",
+      "order": 35
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-vi-the-guard-and-the-maker.md",
+      "title": "Volume VI: The Guard and the Maker",
+      "titles": {
+        "en": "Volume VI: The Guard and the Maker",
+        "ar": "المجلد السادس: الحارس والصانع"
+      },
+      "slug": "volume-vi-the-guard-and-the-maker",
+      "order": 36
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-vi-the-guard-and-the-maker/itgs224.md",
+      "title": "Information Security",
+      "titles": {
+        "en": "Information Security",
+        "ar": "أمن المعلومات"
+      },
+      "slug": "itgs224",
+      "order": 37
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-vi-the-guard-and-the-maker/itse312.md",
+      "title": "Advanced Database",
+      "titles": {
+        "en": "Advanced Database",
+        "ar": "قواعد البيانات المتقدمة"
+      },
+      "slug": "itse312",
+      "order": 38
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-vi-the-guard-and-the-maker/itse412.md",
+      "title": "Advanced Internet Programming",
+      "titles": {
+        "en": "Advanced Internet Programming",
+        "ar": "برمجة الإنترنت المتقدمة"
+      },
+      "slug": "itse412",
+      "order": 39
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-vi-the-guard-and-the-maker/itse414.md",
+      "title": "Software Engineering Ethics",
+      "titles": {
+        "en": "Software Engineering Ethics",
+        "ar": "أخلاقيات هندسة البرمجيات"
+      },
+      "slug": "itse414",
+      "order": 40
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-vi-the-guard-and-the-maker/itse413.md",
+      "title": "Human-Computer Interaction",
+      "titles": {
+        "en": "Human-Computer Interaction",
+        "ar": "التفاعل بين الإنسان والحاسوب"
+      },
+      "slug": "itse413",
+      "order": 41
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-vi-the-guard-and-the-maker/itse321.md",
+      "title": "Software Construction",
+      "titles": {
+        "en": "Software Construction",
+        "ar": "بناء البرمجيات"
+      },
+      "slug": "itse321",
+      "order": 42
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-vii-the-architects-table.md",
+      "title": "Volume VII: The Architect's Table",
+      "titles": {
+        "en": "Volume VII: The Architect's Table",
+        "ar": "المجلد السابع: طاولة المعماري"
+      },
+      "slug": "volume-vii-the-architects-table",
+      "order": 43
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-vii-the-architects-table/itse411.md",
+      "title": "Software Design and Architecture",
+      "titles": {
+        "en": "Software Design and Architecture",
+        "ar": "تصميم وهيكلة البرمجيات"
+      },
+      "slug": "itse411",
+      "order": 44
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-vii-the-architects-table/itse422.md",
+      "title": "Software Reuse and Component-Based SE",
+      "titles": {
+        "en": "Software Reuse and Component-Based SE",
+        "ar": "إعادة استخدام البرمجيات"
+      },
+      "slug": "itse422",
+      "order": 45
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-vii-the-architects-table/itse423.md",
+      "title": "Visual Programming",
+      "titles": {
+        "en": "Visual Programming",
+        "ar": "البرمجة المرئية"
+      },
+      "slug": "itse423",
+      "order": 46
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-vii-the-architects-table/itse421.md",
+      "title": "Software Quality Assurance and Testing",
+      "titles": {
+        "en": "Software Quality Assurance and Testing",
+        "ar": "جودة واختبار البرمجيات"
+      },
+      "slug": "itse421",
+      "order": 47
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-vii-the-architects-table/itse401.md",
+      "title": "Principles of Games Development",
+      "titles": {
+        "en": "Principles of Games Development",
+        "ar": "مبادئ تطوير الألعاب"
+      },
+      "slug": "itse401",
+      "order": 48
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-vii-the-architects-table/itse304.md",
+      "title": "Mobile Applications Programming",
+      "titles": {
+        "en": "Mobile Applications Programming",
+        "ar": "تطوير التطبيقات المتنقلة"
+      },
+      "slug": "itse304",
+      "order": 49
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-viii-the-proving-piece.md",
+      "title": "Volume VIII: The Proving Piece",
+      "titles": {
+        "en": "Volume VIII: The Proving Piece",
+        "ar": "المجلد الثامن: عمل الإجازة"
+      },
+      "slug": "volume-viii-the-proving-piece",
+      "order": 50
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-viii-the-proving-piece/itse500.md",
+      "title": "Graduation Project",
+      "titles": {
+        "en": "Graduation Project",
+        "ar": "مشروع التخرج"
+      },
+      "slug": "itse500",
+      "order": 51
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-viii-the-proving-piece/itse405.md",
+      "title": "Networks Programming",
+      "titles": {
+        "en": "Networks Programming",
+        "ar": "برمجة الشبكات"
+      },
+      "slug": "itse405",
+      "order": 52
+    },
+    {
+      "sourcePath": "scripts/bachelor/courses.mjs",
+      "outputPath": "bachelor/volume-viii-the-proving-piece/itse424.md",
+      "title": "Software Design Patterns",
+      "titles": {
+        "en": "Software Design Patterns",
+        "ar": "أنماط تصميم البرمجيات"
+      },
+      "slug": "itse424",
+      "order": 53
+    }
+  ]
+}

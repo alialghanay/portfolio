@@ -49,5 +49,8 @@ next-env.d.ts
 
 # octospace notes pipeline (generated)
 /content
-/notes
-/public/notes-assets
+/notes/*
+/public/notes-assets/*
+# the bachelor's section is committed so that it is deployed
+!/notes/bachelor*
+!/public/notes-assets/bachelor
