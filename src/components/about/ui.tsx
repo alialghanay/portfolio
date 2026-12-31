@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { GraduationCap, MapPin } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 // Skill names are technical terms and stay in English in every locale.
@@ -11,12 +11,6 @@ const skillGroups = [
   { key: "frameworks", skills: ["Flutter", "Next.js", "React.js", "Django", "Laravel"] },
   { key: "architecture", skills: ["Clean Architecture", "OOP", "RESTful APIs", "Database Design"] },
   { key: "tooling", skills: ["Git", "GitHub", "Linux/Unix"] },
-] as const;
-
-const stats = [
-  { value: "5+", key: "years" },
-  { value: "5+", key: "commercial" },
-  { value: "Flutter", key: "focus" },
 ] as const;
 
 const education = ["masters", "bachelors"] as const;
@@ -31,7 +25,7 @@ const reveal = (delay = 0) => ({
 const About = () => {
   const t = useTranslations("About");
   return (
-    <section id="about" className="py-24 sm:py-32 px-6 bg-background">
+    <section id="about" className="py-24 sm:py-32 px-6 bg-muted/30">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20 items-start">
           <motion.div {...reveal()}>
@@ -42,26 +36,11 @@ const About = () => {
             <h2 className="mb-6 font-heading text-3xl font-bold text-balance text-foreground sm:text-4xl lg:text-5xl">
               {t("title")}
             </h2>
-            <p className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-1 text-sm text-muted-foreground">
-              <MapPin className="size-4 text-accent" aria-hidden="true" />
-              {t("location")}
-            </p>
             <div className="space-y-4 text-lg leading-relaxed text-pretty text-muted-foreground">
               <p>{t("bio1")}</p>
               <p>{t("bio2")}</p>
+              <p>{t("bio3")}</p>
             </div>
-
-            <dl className="mt-10 grid grid-cols-3 gap-3 sm:gap-4">
-              {stats.map((stat) => (
-                <div
-                  key={stat.key}
-                  className="flex flex-col-reverse rounded-2xl border border-border bg-muted/30 p-4"
-                >
-                  <dt className="mt-1 text-xs text-muted-foreground sm:text-sm">{t(`stats.${stat.key}`)}</dt>
-                  <dd className="font-heading text-xl font-bold text-foreground sm:text-2xl">{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
           </motion.div>
 
           <div className="space-y-10">
@@ -77,6 +56,7 @@ const About = () => {
                       {group.skills.map((skill) => (
                         <li
                           key={skill}
+                          dir="ltr"
                           className="rounded-lg border border-border bg-card px-3 py-1.5 text-sm text-foreground shadow-xs transition-colors hover:border-accent/50"
                         >
                           {skill}

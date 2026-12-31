@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { FiMenu, FiX } from "react-icons/fi";
@@ -67,17 +68,13 @@ const NavBar = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/75 backdrop-blur-lg supports-[backdrop-filter]:bg-background/60">
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <div className="px-6">
+        <div className="max-w-6xl mx-auto h-16 flex items-center justify-between gap-4">
         <Link
           href={hrefFor("#home")}
           className="group flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <span
-            aria-hidden="true"
-            className="grid size-8 place-items-center rounded-lg bg-foreground font-heading text-xs font-bold text-background transition-colors group-hover:bg-accent group-hover:text-accent-foreground"
-          >
-            AA
-          </span>
+          <Image src="/avatar.jpg" alt="" width={36} height={36} className="size-9 rounded-full" />
           <span className="font-heading text-base font-bold tracking-tight text-foreground">
             {tCommon("shortName")}
           </span>
@@ -176,6 +173,7 @@ const NavBar = () => {
               </DialogPrimitive.Content>
             </DialogPrimitive.Portal>
           </DialogPrimitive.Root>
+        </div>
         </div>
       </div>
     </header>

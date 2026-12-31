@@ -58,7 +58,7 @@ function ProjectCard({ project }: { project: Project }) {
         ))}
       </ul>
 
-      <div className="mt-auto flex items-center gap-2 border-t border-border pt-5">
+      <div className="mt-auto flex items-center gap-2 border-t border-border pt-5 empty:hidden">
         {hasLive && (
           <Button asChild size="sm" className="h-10 flex-1 rounded-full">
             <a

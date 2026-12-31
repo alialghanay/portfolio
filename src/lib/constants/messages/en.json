@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Ali Mohammed Al-Ghanay | Software Developer, Project Lead & Teaching Assistant",
-    "description": "Experienced Software Developer, Project Lead, and University Teaching Assistant from Tripoli, Libya. Specializing in Flutter, Next.js, React, Clean Architecture, and full-stack development.",
+    "description": "Ali Mohammed Al-Ghanay is a software developer and project lead from Tripoli, living in Malta. He builds mobile and web apps with Flutter, Next.js and React, and has taught programming at the University of Tripoli.",
     "projectsTitle": "Projects | Ali Mohammed Al-Ghanay",
     "projectsDescription": "A collection of commercial platforms, freelance work, and learning projects across mobile and web.",
     "notesTitle": "Notes",
@@ -40,15 +40,17 @@
   },
   "Hero": {
     "available": "Open to freelance & full-time roles",
-    "tagline": "Building cross-platform mobile apps with Flutter, full-stack web experiences with Next.js & React, and scalable systems guided by Clean Architecture and OOP.",
-    "viewProjects": "View Projects",
+    "tagline": "I build mobile and web apps, lead teams, and have taught programming at the University of Tripoli.",
     "contactMe": "Contact Me",
-    "portraitAlt": "Portrait of Ali Mohammed Al-Ghanay"
+    "portraitAlt": "Portrait of Ali Mohammed Al-Ghanay",
+    "headline": "I'm Ali, a software developer from Tripoli, living in Malta.",
+    "aboutMe": "More about me",
+    "location": "St Julian's, Malta"
   },
   "Projects": {
     "eyebrow": "Selected Work",
     "title": "Projects",
-    "description": "Commercial platforms and freelance projects I have founded, led, or contributed to across mobile and web.",
+    "description": "Products I have founded, led or helped build, on mobile and web.",
     "seeAll": "See all {count} projects",
     "visitSite": "Visit site",
     "code": "Code",
@@ -57,10 +59,16 @@
     "technologies": "Technologies",
     "pageEyebrow": "Portfolio",
     "pageTitle": "All Projects",
-    "pageDescription": "Commercial platforms, freelance work, and freeCodeCamp projects.",
+    "pageDescription": "Commercial platforms, freelance work, my graduation project, and freeCodeCamp projects.",
     "backHome": "Back to home",
-    "commercial": "Commercial & freelance",
-    "learning": "Learning projects"
+    "commercial": "Main projects",
+    "learning": "Learning projects",
+    "caseStudy": "Read the case study",
+    "caseStudyAria": "Read the case study of {title}",
+    "appStore": "App Store",
+    "playStore": "Google Play",
+    "storeAria": "{title} on {store} (opens in a new tab)",
+    "moreWork": "More work"
   },
   "Experience": {
     "eyebrow": "Career Path",
@@ -69,21 +77,16 @@
   },
   "About": {
     "eyebrow": "About Me",
-    "title": "Software Developer, Project Lead & Teaching Assistant",
-    "location": "Based in Tripoli, Libya",
-    "bio1": "Experienced Software Developer, Project Lead, and University Teaching Assistant based in Tripoli, Libya. I specialize in cross-platform mobile development with Flutter, full-stack web applications with Next.js and React, and software architecture using Clean Architecture and OOP principles.",
-    "bio2": "As the founder of Octobits and lead developer behind live commercial platforms in Libya including Mutah.ly and Addidi.ly, I have managed end-to-end product development, from frontend implementation and staging pipelines to production deployment and team leadership.",
+    "title": "Developer, team lead and teacher",
+    "bio1": "I've been writing code for more than five years. I studied software engineering at the University of Tripoli, then started a master's in software development there, which is paused for a scholarship abroad.",
+    "bio2": "I founded Octobits and led its first technical team. I then led the mobile work on Mutah.ly, a services marketplace in Libya, from the app's architecture to its release.",
+    "bio3": "Teaching and community are a big part of my story too. I taught Object-Oriented Programming in Java to undergraduates, was on the core team of my university's Google Developer Student Club, and was an assistant troop leader in the Scouts.",
     "techStack": "Tech Stack",
     "groups": {
       "languages": "Languages",
       "frameworks": "Frameworks",
       "architecture": "Architecture",
       "tooling": "Tooling"
-    },
-    "stats": {
-      "years": "Years Coding",
-      "commercial": "Commercial Projects",
-      "focus": "Mobile Focus"
     },
     "education": "Education",
     "masters": {
@@ -130,7 +133,7 @@
     "phoneMalta": "Phone (Malta)",
     "whatsappAria": "Chat on WhatsApp (opens in a new tab)",
     "location": "Location",
-    "locationValue": "Tripoli, Libya",
+    "locationValue": "St Julian's, Malta",
     "follow": "Follow me",
     "nameLabel": "Name",
     "namePlaceholder": "Your name",

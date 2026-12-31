@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/lib/utils/i18n/routing";
 import { Link } from "@/lib/utils/i18n/navigation";
 import { getContent } from "@/lib/content";
+import MainProjects from "@/components/projects/main-projects";
 import ProjectGrid from "@/components/projects/project-grid";
 import SectionHeading from "@/components/ui/section-heading";
 
@@ -53,7 +54,7 @@ export default async function ProjectsPage({ params }: Props) {
             {t("commercial")}
             <span className="ms-2 text-base font-normal text-muted-foreground">({featured.length})</span>
           </h2>
-          <ProjectGrid projects={featured} />
+          <MainProjects projects={featured} />
         </section>
 
         {more.length > 0 && (

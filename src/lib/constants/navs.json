@@ -5,9 +5,9 @@
     "url": "#home"
   },
   {
-    "id": 2,
-    "name": "Projects",
-    "url": "/projects"
+    "id": 4,
+    "name": "About",
+    "url": "#about"
   },
   {
     "id": 3,
@@ -15,9 +15,9 @@
     "url": "#experience"
   },
   {
-    "id": 4,
-    "name": "About",
-    "url": "#about"
+    "id": 2,
+    "name": "Projects",
+    "url": "/projects"
   },
   {
     "id": 5,

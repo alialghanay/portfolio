@@ -118,7 +118,7 @@ export default function Certifications() {
   const previewAcademic = data.academic.at(-1);
   const previewLeadership = data.leadership.at(-1);
   return (
-    <section id="certifications" className="py-24 sm:py-32 px-6 bg-muted/30">
+    <section id="certifications" className="py-24 sm:py-32 px-6 bg-background">
       <div className="max-w-6xl mx-auto">
         <SectionHeading
           eyebrow={t("eyebrow")}

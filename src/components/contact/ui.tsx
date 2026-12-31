@@ -50,8 +50,8 @@ const Contact = () => {
   // them readable inside the Arabic layout.
   const contactRows = [
     { Icon: Mail, label: t("email"), value: "alialghanay@gmail.com", href: "mailto:alialghanay@gmail.com", whatsapp: null, ltr: true },
-    { Icon: Phone, label: t("phoneLibya"), value: "+218 91 865 3414", href: "tel:+218918653414", whatsapp: "https://wa.me/218918653414", ltr: true },
     { Icon: Phone, label: t("phoneMalta"), value: "+356 9913 2860", href: "tel:+35699132860", whatsapp: null, ltr: true },
+    { Icon: Phone, label: t("phoneLibya"), value: "+218 91 865 3414", href: "tel:+218918653414", whatsapp: "https://wa.me/218918653414", ltr: true },
     { Icon: MapPin, label: t("location"), value: t("locationValue"), href: null, whatsapp: null, ltr: false },
   ];
 
@@ -85,7 +85,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 sm:py-32 px-6 bg-background">
+    <section id="contact" className="py-24 sm:py-32 px-6 bg-muted/30">
       <div className="max-w-6xl mx-auto">
         <SectionHeading
           eyebrow={t("eyebrow")}

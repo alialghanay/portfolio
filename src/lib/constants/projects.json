@@ -1,5 +1,58 @@
 [
   {
+    "id": 2,
+    "title": "Mutah.ly",
+    "featured": true,
+    "role": "Lead Mobile & Systems Developer / PM",
+    "description": "A marketplace app that connects people in Libya with local service providers. I designed and built it, along with Muta7 Collector, a companion app for field operations.",
+    "tags": ["Flutter", "Dart", "Clean Architecture", "Mobile"],
+    "image": null,
+    "liveUrl": "https://mutah.ly",
+    "repoUrl": null,
+    "highlights": [
+      "Customers find, book and review local services",
+      "Providers list and manage their own services",
+      "Built with Clean Architecture to stay easy to extend"
+    ],
+    "screens": [
+      "/projects/mutah-service.webp",
+      "/projects/mutah-review.webp"
+    ],
+    "screenAlts": [
+      "Mutah service page with a booking button and working days",
+      "Mutah screen for rating and reviewing a service"
+    ],
+    "screenKind": "phone",
+    "color": "#00935B",
+    "appStoreUrl": "https://apps.apple.com/ly/app/id6755429236",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mutahapp"
+  },
+  {
+    "id": 11,
+    "title": "Comprehensive Pathology System",
+    "featured": true,
+    "role": "Graduation project, team of two",
+    "description": "A system for the pathology department at Tripoli Central Hospital: a web app for staff and a phone app where patients follow their sample and download the report.",
+    "tags": ["Next.js", "TypeScript", "Flutter", "Django", "PostgreSQL"],
+    "image": null,
+    "liveUrl": "#",
+    "repoUrl": null,
+    "highlights": [
+      "37 use cases across the staff and patient apps",
+      "18 database tables documented",
+      "All 36 black-box tests passed"
+    ],
+    "screens": [
+      "/projects/cps-dashboard.webp"
+    ],
+    "screenAlts": [
+      "Staff dashboard of the pathology system, with patient details hidden"
+    ],
+    "screenKind": "desktop",
+    "color": "#BCD6F2",
+    "detailsPath": "/notes/bachelor/volume-viii-the-proving-piece/itse500"
+  },
+  {
     "id": 1,
     "title": "Octobits.ly",
     "featured": true,
@@ -7,18 +60,7 @@
     "description": "Founded and led the initial technical team for the Octobits software platform. Managed end-to-end frontend web development, staging environments, build pipelines, and production deployment.",
     "tags": ["Next.js", "React", "CI/CD", "Leadership"],
     "image": null,
-    "liveUrl": "https://octobits.ly",
-    "repoUrl": null
-  },
-  {
-    "id": 2,
-    "title": "Mutah.ly",
-    "featured": true,
-    "role": "Lead Mobile & Systems Developer / PM",
-    "description": "Designed and built the Mutah.ly digital services marketplace app and the Muta7 Collector companion app for field operations in Libya. Structured the codebase with Flutter, Dart, and Clean Architecture.",
-    "tags": ["Flutter", "Dart", "Clean Architecture", "Mobile"],
-    "image": null,
-    "liveUrl": "https://mutah.ly",
+    "liveUrl": "#",
     "repoUrl": null
   },
   {
@@ -29,7 +71,7 @@
     "description": "Contributed to the development and architecture of a live production mobile application operating in the Libyan market.",
     "tags": ["Flutter", "Mobile", "Production"],
     "image": null,
-    "liveUrl": "https://addidi.ly",
+    "liveUrl": "#",
     "repoUrl": null
   },
   {
@@ -46,7 +88,7 @@
   {
     "id": 5,
     "title": "AlNarjis Carpets System",
-    "featured": false,
+    "featured": true,
     "role": "Freelance Web Developer",
     "description": "Built a custom commercial platform for AlNarjis Carpets, focusing on product presentation and business workflow support.",
     "tags": ["Next.js", "React", "Web"],
