@@ -19,7 +19,7 @@ pnpm start         # production server, after build
 pnpm notes:build   # regenerate content/ + notes/ + public/notes-assets/
 ```
 
-To open `pnpm dev` from another device, put its hostname or IP (the one in the address bar) in `DEV_ORIGINS` in `.env.local`. Without it Next.js blocks its dev scripts, nothing hydrates, and the `framer-motion` sections stay at `opacity: 0`, so the page looks blank.
+To open `pnpm dev` from another device, put its hostname or IP (the one in the address bar) in `DEV_ORIGINS` in `.env.local`. Without it Next.js blocks its dev scripts, nothing hydrates, and the `framer-motion` sections stay blank until the no-JS fallback shows them after 3s, without animations.
 
 There is no test runner, no test files, and no testing dependency. `pnpm lint && pnpm build` are the only quality gates — run both before declaring work done.
 
@@ -81,7 +81,7 @@ Deployment: Vercel serves the committed notes. After changing anything in `scrip
 
 **Keep the `hsl()` wrappers.** Color tokens are stored in `:root` / `.dark` as bare HSL triplets (`--background: 0 0% 98%`) so they can be re-themed, and `@theme inline` wraps each one — `--color-background: hsl(var(--background))`. The wrapper is load-bearing: `@theme inline` substitutes the *value*, so mapping a token through unwrapped emits `background-color: 0 0% 98%`, which browsers drop, silently killing every semantic utility (`bg-background`, `text-foreground`, `border-border`, `text-accent`, …). Opacity modifiers like `bg-muted/30` still work — they compile to `color-mix(in oklab, hsl(var(--muted)) 30%, transparent)`. `route`, `sea`, `land` and `coast` are the map colours. When adding a token, add the triplet to both `:root` and `.dark` and the `hsl()`-wrapped mapping to `@theme inline`.
 
-Shared presentational pieces live alongside the shadcn primitives: `src/components/ui/section-heading.tsx` (eyebrow + title + description used by every section and `/projects`) and `src/components/ui/social-links.tsx` (hero, contact, footer). `src/components/motion-provider.tsx` wraps the app in `MotionConfig reducedMotion="user"`; the CSS reduced-motion rule in `globals.css` does not reach framer-motion's JS-driven transforms. `.notes-content` blocks use `unicode-bidi: plaintext` so English notes keep their punctuation under the RTL layout; elsewhere, use logical utilities (`ms-`/`me-`/`ps-`/`start-`/`text-start`, `rtl:rotate-180` on directional arrows) rather than physical ones.
+Shared presentational pieces live alongside the shadcn primitives: `src/components/ui/section-heading.tsx` (eyebrow + title + description used by every section and `/projects`) and `src/components/ui/social-links.tsx` (hero, contact, footer). `src/components/motion-provider.tsx` wraps the app in `MotionConfig reducedMotion="user"`; the CSS reduced-motion rule in `globals.css` does not reach framer-motion's JS-driven transforms. It also sets `data-hydrated` on `<html>`; until then, `reveal-without-js` in `globals.css` shows anything server-rendered with `opacity:0` after 3s (at once when scripting is off), so content never depends on JavaScript. `.notes-content` blocks use `unicode-bidi: plaintext` so English notes keep their punctuation under the RTL layout; elsewhere, use logical utilities (`ms-`/`me-`/`ps-`/`start-`/`text-start`, `rtl:rotate-180` on directional arrows) rather than physical ones.
 
 ## Conventions
 
