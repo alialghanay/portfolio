@@ -1,0 +1,561 @@
+<h1 id="lect2-multithreaded-programming">Lect#2 Multithreaded Programming</h1><h1 id="introduce-multithreading">Introduce MultiThreading</h1><p>Java provides built-in support for multithreaded programming. A multithreaded program contains two or more parts that can run concurrently. Each part of such a program is called a thread, and each thread defines a separate path of execution. Thus, multithreading is a specialized form of multitasking.</p><h2 id="multi-tasking-vs-multi-threading">Multi Tasking vs Multi Threading</h2><table><thead><tr><th></th><th>Multi Tasking</th><th>Multi Threading</th></tr></thead><tbody><tr><td>Preformed By</td><td>CPU</td><td>Program</td></tr><tr><td>Base</td><td>Process-based</td><td>Thread-based</td></tr><tr><td>Smallest Unit of Code</td><td>Program</td><td>Thread</td></tr><tr><td>Can Run/Perform</td><td>Programs</td><td>Tasks</td></tr><tr><td>Deals/Handles with</td><td>Big Picture</td><td>Details</td></tr><tr><td>Task Weight</td><td>Heavy weight</td><td>Lighter Weight</td></tr><tr><td>Context Switching</td><td>Costly</td><td>lower in Cost</td></tr><tr><td>Communication</td><td>Expensive and Limited</td><td>Inexpensive</td></tr><tr><td>Controlled By</td><td>OS</td><td>Programming Language ( Java )</td></tr></tbody></table><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/image.png" alt="image.png"></figure><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/image%201.png" alt="image.png"></figure><h1 id="the-java-thread-model">The Java Thread Model</h1><p>The Java run-time system depends on threads for many things, and all the class libraries are designed with multithreading in mind. In fact, Java uses threads to enable the entire environment to be asynchronous. This helps reduce inefficiency by preventing the waste of CPU cycles.</p><p>Threads exist in several states:</p><ul><li><code>running</code></li><li><code>ready</code> to <code>run</code> as soon as it gets CPU time.</li><li>A running thread can be <code>suspended</code> .</li><li><code>blocked</code> when waiting for a resource.</li><li>At any time, a thread can be <code>terminated</code> , Once <code>terminated</code>, a thread cannot be <code>resumed</code>.</li></ul><h2 id="thread-priorities">Thread Priorities</h2><p>Java assigns to each thread a priority that determines how that thread should be treated with respect to the others.</p><p>Thread priorities are integers that specify the relative priority of one thread to another. As an absolute value, a priority is meaningless; a higher-priority thread doesn’t run any faster than a lower-priority thread if it is the only thread running. Instead, a thread’s priority is used to decide when to switch from one running thread to the next. This is called a <code>context switch</code>.</p><h3 id="the-rules-that-determine-when-a-context-switch-takes-place-are-simple">The rules that determine when a context switch takes place are simple:</h3><ul><li>A <code>thread can voluntarily relinquish control</code>. This is done by explicitly yielding, sleeping, or blocking on pending I/O. In this scenario, all other threads are examined, and the highest-priority thread that is ready to run is given the CPU.</li><li>A <code>thread can be preempted by a higher-priority thread</code>. In this case, a lower-priority thread that does not yield the processor is simply preempted—no matter what it is doing— by a higher-priority thread. Basically, as soon as a higher-priority thread wants to run, it does. This is called <code>preemptive multitasking</code>.</li></ul><p>In cases where two threads with the same priority are competing for CPU cycles, the situation is a bit complicated.</p><table><thead><tr><th>In Windows</th><th>In Other Os</th></tr></thead><tbody><tr><td>Threads of equal</td></tr></tbody></table><p>priority are time-sliced automatically in round-robin fashion | threads of equal priority must voluntarily yield control to their peers. If they don’t, the other threads will not run. |</p><h1 id="synchronization">Synchronization</h1><p>Because multithreading introduces an asynchronous behavior to your programs, there must be a way for you to enforce synchronicity when you need it.</p><p>Java implements an elegant twist on an age-old model of interprocess synchronization:</p><ul><li>the <code>monitor</code> You can think of a monitor as a very small box that can hold only one thread. Once a thread enters a monitor, all other threads must wait until that thread exits the monitor.</li><li>In Java, there is no class <code>Monitor;</code> instead, each object has its own implicit monitor that is automatically entered when one of the object’s synchronized methods is called. Once a thread is inside a synchronized method, no other thread can call any other synchronized method on the same object.</li></ul><h1 id="messaging">Messaging</h1><p>Java’s messaging system allows a thread to enter a synchronized method on an object, and then wait there until some other thread explicit notifies it to come out.</p><h1 id="the-thread-class-and-the-runnable-interface">the Thread Class and the Runnable Interface</h1><p>To create a new <code>thread</code> , your program will either extend the <code>Thread</code> or implement the <code>Runnable</code> Interface.</p><p>The <code>Thread</code> class defines several methods that help manage threads, several of those are shown here:</p><table><thead><tr><th>Method</th><th>Meaning</th></tr></thead><tbody><tr><td>getName</td><td>Obtain a thread’s name</td></tr><tr><td>getPriority</td><td>Obtain a thread’s Priority</td></tr><tr><td>isAlive</td><td>Determine if a thread is still running</td></tr><tr><td>join</td><td>wait for a thread to terminate</td></tr><tr><td>run</td><td>entry point for the thread</td></tr><tr><td>sleep</td><td>Suspend a thread for a period of time</td></tr><tr><td>start</td><td>start a thread by calling its run method—</td></tr></tbody></table><h1 id="the-main-thread">The Main Thread</h1><p>When a Java program starts up, one thread begins running immediately. This is usually called the <code>main thread</code> of your program, because it is the one that is executed when your program begins. The main thread is important for two reasons:</p><ul><li>It is the thread from which other “child” threads will be spawned.</li><li>Often, it must be the last thread to finish execution because it performs various</li></ul><p>shutdown actions.</p><pre><code class="language-java">// Controlling the main Thread.
+class CurrentThreadDemo {
+	public static void main(String args[]) {
+		Thread t = Thread.currentThread();
+		System.out.println(&quot;Current thread: &quot; + t);
+		// change the name of the thread
+		t.setName(&quot;My Thread&quot;);
+		System.out.println(&quot;After name change: &quot; + t);
+		try {
+			for(int n = 5; n &gt; 0; n--) {
+				System.out.println(n);
+				Thread.sleep(1000);
+			}
+		} catch (InterruptedException e) {
+			System.out.println(&quot;Main thread interrupted&quot;);
+		}
+	}
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_10.08.28_AM.png" alt="Screenshot 2025-12-15 at 10.08.28 AM.png"></figure><blockquote>Notice: the output produced when t is used as an argument to <code>println( )</code>. This displays, in order: the name of the thread, its priority, and the name of its group. By default, the name of the main thread is main. Its priority is 5, which is the default value, and main is also the name of the group of threads to which this thread belongs. A <code>thread group</code> is a data structure that controls the state of a collection of threads as a whole. After the name of the thread is changed, t is again output. This time, the new name of the thread is displayed.</blockquote><ul><li>to get the current thread you have to use the method :</li></ul><pre><code class="language-java">static Thread currentThread( )</code></pre><ul><li>to suspend the thread you have to use the method:</li></ul><pre><code class="language-java">static void sleep(long milliseconds) throws InterruptedException
+// or 
+static void sleep(long milliseconds, int nanoseconds) throws InterruptedException</code></pre><ul><li>to control the name of the thread you have to use:</li></ul><pre><code class="language-java">final void setName(String threadName)
+final String getName( )</code></pre><h1 id="implementing-runnable">Implementing Runnable</h1><p>To implement Runnable, a class need only implement a single method called run( ), which is declared like this:</p><pre><code class="language-java">public void run( )</code></pre><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body">Inside <code>run( )</code>, you will define the code that constitutes the new thread.
+It is important to understand that <code>run( )</code> can call other methods, use other classes, and declare variables, just like the <code>main thread</code> can.
+The only difference is that <code>run( )</code> establishes the entry point for another, concurrent thread of execution within your program.
+<strong>This thread will end when `run( )` `returns`.</strong></div></aside><ul><li>After you create a class that implements Runnable, you will instantiate an object of type Thread from within that class. Thread defines several constructors. The one that we will use is shown here:</li></ul><pre><code class="language-java">Thread(Runnable threadOb, String threadName)</code></pre><p>After the new thread is created, it will not start running until you call its start( ) method:</p><pre><code class="language-java">void start( ) </code></pre><p>Here is an example that creates a new thread and starts it running:</p><pre><code class="language-java">// Create a second thread.
+class NewThread implements Runnable {
+	
+	Thread t;
+	
+	NewThread() {
+		// Create a new, second thread
+		t = new Thread(this, &quot;Demo Thread&quot;);
+		System.out.println(&quot;Child thread: &quot; + t);
+		t.start(); // Start the thread
+	}
+	
+	// This is the entry point for the second thread.
+	public void run() {
+		
+		try {
+			for(int i = 5; i &gt; 0; i--) {
+				System.out.println(&quot;Child Thread: &quot; + i);
+				Thread.sleep(500);
+			}
+		} catch (InterruptedException e) {
+			System.out.println(&quot;Child interrupted.&quot;);
+		}
+		
+		System.out.println(&quot;Exiting child thread.&quot;);
+	}
+	
+}
+
+class ThreadDemo {
+	
+	public static void main(String args[ ] ) {
+		new NewThread(); // create a new thread
+		try {
+			for(int i = 5; i &gt; 0; i--) {
+				System.out.println(&quot;Main Thread: &quot; + i);
+				Thread.sleep(1000);
+			}
+		} catch (InterruptedException e) {
+			System.out.println(&quot;Main thread interrupted.&quot;);
+		}
+		System.out.println(&quot;Main thread exiting.&quot;);
+	}
+	
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_10.32.27_AM.png" alt="Screenshot 2025-12-15 at 10.32.27 AM.png"></figure><blockquote>Your output may vary based upon the specific execution environment.</blockquote><h1 id="extending-thread">Extending Thread</h1><p>The second way to create a thread is to create a new class that extends Thread, and then to create an instance of that class. The extending class must <code>override</code> the <code>run( )</code> method:</p><p>Here is the preceding program rewritten to extend Thread:</p><pre><code class="language-java">// Create a second thread by extending Thread
+class NewThread extends Thread {
+	
+	NewThread() {
+	// Create a new, second thread
+		super(&quot;Demo Thread&quot;);
+		System.out.println(&quot;Child thread: &quot; + this);
+		start(); // Start the thread
+	}
+	
+	// This is the entry point for the second thread.
+	@Override
+	public void run() {
+	
+	try {
+		for(int i = 5; i &gt; 0; i--) {
+			System.out.println(&quot;Child Thread: &quot; + i);
+			Thread.sleep(500);
+		}
+	} catch (InterruptedException e) {
+		System.out.println(&quot;Child interrupted.&quot;);
+	}
+	
+	System.out.println(&quot;Exiting child thread.&quot;);
+	}
+}
+
+class ExtendThread {
+	public static void main(String args[]) {
+		new NewThread(); // create a new thread
+	
+	try {
+		for(int i = 5; i &gt; 0; i--) {
+			System.out.println(&quot;Main Thread: &quot; + i);
+			Thread.sleep(1000);
+		}
+	} catch (InterruptedException e) {
+		System.out.println(&quot;Main thread interrupted.&quot;);
+	}
+		System.out.println(&quot;Main thread exiting.&quot;);
+	}
+	
+}</code></pre><ul><li>This program generates the same output as the preceding version. As you can see, the child thread is created by instantiating an object of NewThread, which is derived from Thread.</li></ul><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body">Notice the call to <code>super( )</code> inside NewThread. This invokes the following form of the Thread constructor:
+``<code>java
+public Thread(String threadName)
+</code>`<code>
+Here, </code>threadName` specifies the name of the thread.</div></aside><h1 id="choosing-an-approach">Choosing an Approach</h1><p>At this point, you might be wondering why Java has two ways to create child threads, and which approach is better. The answers to these questions turn on the same point. The Thread class defines several methods that can be overridden by a derived class. Of these methods, the only one that must be overridden is run( ). This is, of course, the same method required when you implement Runnable. Many Java programmers feel that classes should be extended only when they are being enhanced or modified in some way. So, if you will not be overriding any of Thread’s other methods, it is probably best simply to implement Runnable. Also, by implementing Runnable, your thread class does not need to inherit Thread, making it free to inherit a different class. Ultimately, which approach to use is up to you. However, throughout the rest of this chapter, we will create threads by using classes that implement Runnable.</p><h1 id="using-isalive-and-join-">Using isAlive( ) and join( )</h1><p>How can one thread know when another thread has ended?</p><p>Two ways exist to determine whether a thread has finished.</p><ul><li>First, you can call <code>isAlive( )</code>on the thread. This method is defined by Thread, and its general form is shown here:</li></ul><pre><code class="language-java">final boolean isAlive( )</code></pre><p>The <code>isAlive( )</code> method returns <code>true</code> if the thread upon which it is called is still running. It returns <code>false</code> otherwise.</p><ul><li>While <code>isAlive( )</code> is occasionally useful, the method that you will more commonly use to</li></ul><p>wait for a thread to finish is called <code>join( )</code> .</p><pre><code class="language-java">final void join( ) throws InterruptedException</code></pre><p>This method waits until the thread on which it is called terminates. Its name comes from the concept of the calling thread waiting until the specified thread joins it.</p><p>Additional forms of <code>join( )</code> allow you to specify a maximum amount of time that you want to wait for the specified thread to terminate.</p><p>Here is an improved version of the preceding example that uses join( ) to ensure that the main thread is the last to stop. It also demonstrates the isAlive( ) method.</p><pre><code class="language-java">// Using join() to wait for threads to finish.
+class NewThread implements Runnable {
+	
+	String name; // name of thread
+	Thread t;
+	
+	NewThread(String threadname) {
+		name = threadname;
+		t = new Thread(this, name);
+		System.out.println(&quot;New thread: &quot; + t);
+		t.start(); // Start the thread
+	}
+	
+	// This is the entry point for thread.
+	public void run() {
+		try {
+			for(int i = 5; i &gt; 0; i--) {
+				System.out.println(name + &quot;: &quot; + i);
+				Thread.sleep(1000);
+			}
+		} catch (InterruptedException e) {
+			System.out.println(name + &quot; interrupted.&quot;);
+		}
+		System.out.println(name + &quot; exiting.&quot;);
+		}
+	}
+	
+class DemoJoin {
+	public static void main(String args[]) {
+		NewThread ob1 = new NewThread(&quot;One&quot;);
+		NewThread ob2 = new NewThread(&quot;Two&quot;);
+		NewThread ob3 = new NewThread(&quot;Three&quot;);
+		System.out.println(&quot;Thread One is alive: &quot; + ob1.t.isAlive());
+		System.out.println(&quot;Thread Two is alive: &quot; + ob2.t.isAlive());
+		System.out.println(&quot;Thread Three is alive: &quot; + ob3.t.isAlive());
+		// wait for threads to finish
+		try {
+			System.out.println(&quot;Waiting for threads to finish.&quot;);
+			ob1.t.join();
+			ob2.t.join();
+			ob3.t.join();
+		} catch (InterruptedException e) {
+			System.out.println(&quot;Main thread Interrupted&quot;);
+		}
+		
+		System.out.println(&quot;Thread One is alive: &quot; + ob1.t.isAlive());
+		System.out.println(&quot;Thread Two is alive: &quot; + ob2.t.isAlive());
+		System.out.println(&quot;Thread Three is alive: &quot; + ob3.t.isAlive());
+		System.out.println(&quot;Main thread exiting.&quot;);
+	}
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_11.07.49_AM.png" alt="Screenshot 2025-12-15 at 11.07.49 AM.png"></figure><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_11.09.28_AM.png" alt="Screenshot 2025-12-15 at 11.09.28 AM.png"></figure><blockquote>As mentioned, often you will want the main thread to finish last. In the preceding examples,</blockquote><p>this is accomplished by calling sleep( ) within main( ), with a long enough delay to ensure that all child threads terminate prior to the main thread.</p><blockquote></blockquote><h1 id="thread-priorities">Thread Priorities</h1><p>Thread priorities are used by the thread scheduler to decide when each thread should be allowed to run.</p><table><thead><tr><th>Theory</th><th>Practice</th></tr></thead><tbody><tr><td>Over a given period of time, higher-priority threads get more CPU time than lower-priority threads.</td><td>The amount of CPU time a thread gets often depends on several factors besides priority (such as OS scheduling). A higher-priority thread can preempt a lower-priority thread.</td></tr><tr><td>Threads of equal priority should get equal access to the CPU.</td><td>Over a given period of time, higher-priority threads get more CPU time than lower-priority threads.</td></tr></tbody></table><ul><li>To set a thread’s priority, use the setPriority( ) method, which is a member of Thread. This is its general form:</li></ul><pre><code class="language-java">final void setPriority(int level)</code></pre><ul><li>You can obtain the current priority setting by calling the getPriority( ) method of</li></ul><p>Thread, shown here:</p><pre><code class="language-java">final int getPriority( )</code></pre><table><thead><tr><th><strong>Priority Constant</strong></th><th><strong>Value</strong></th><th><strong>Description</strong></th></tr></thead><tbody><tr><td><code>Thread.MIN_PRIORITY</code></td><td>1</td><td>Lowest priority a thread can have</td></tr><tr><td><code>Thread.NORM_PRIORITY</code></td><td>5</td><td>Default priority for a thread</td></tr><tr><td><code>Thread.MAX_PRIORITY</code></td><td>10</td><td>Highest priority a thread can have</td></tr></tbody></table><h1 id="synchronization">Synchronization</h1><p>When two or more threads need access to a shared resource, they need some way to ensure that the resource will be used by only one thread at a time. The process by which this is achieved is called <code>synchronization</code>.</p><p>Key to synchronization is the concept of the monitor. A <code>monitor</code> is an object that is used as a mutually exclusive lock.</p><p>You can synchronize your code in either of two ways. Both involve the use of the <code>synchronized</code> keyword, and both are examined here.</p><h2 id="using-synchronized-methods">Using Synchronized Methods</h2><pre><code class="language-java">// This program is not synchronized.
+class Callme {
+	void call(String msg) {
+		System.out.print(&quot;[&quot; + msg);
+		try {
+			Thread.sleep(1000);
+		} catch(InterruptedException e) {
+			System.out.println(&quot;Interrupted&quot;);
+		}
+		System.out.println(&quot;]&quot;);
+	}
+}
+
+class Caller implements Runnable {
+	
+	String msg;
+	Callme target;
+	Thread t;
+	
+	public Caller(Callme targ, String s) {
+		target = targ;
+		msg = s;
+		t = new Thread(this);
+		t.start();
+	}
+	
+	public void run() {
+		target.call(msg);
+	}
+}
+
+class Synch {
+	
+	public static void main(String args[]) {
+		Callme target = new Callme();
+		Caller ob1 = new Caller(target, &quot;Hello&quot;);
+		Caller ob2 = new Caller(target, &quot;Synchronized&quot;);
+		Caller ob3 = new Caller(target, &quot;World&quot;);
+		
+		// wait for threads to end
+		try {
+			ob1.t.join();
+			ob2.t.join();
+			ob3.t.join();
+		} catch(InterruptedException e) {
+			System.out.println(&quot;Interrupted&quot;);
+		}
+		
+	}
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_11.52.53_AM.png" alt="Screenshot 2025-12-15 at 11.52.53 AM.png"></figure><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body">As you can see, by calling <code>sleep( )</code>, the <code>call( )</code> method allows execution to switch to another thread.
+This results in the mixed-up output of the three message strings.
+In this program, nothing exists to stop all three threads from calling the same method, on the same object, at the same time.
+This is known as a <code>race condition</code>, because the three threads are racing each other to complete the method.
+This example used <code>sleep( )</code> to make the effects repeatable and obvious.
+In most situations, a <code>race condition</code> is more subtle and less predictable, because you can’t be sure when the context switch will occur.
+This can cause a program to run right one time and wrong the next.</div></aside><h3 id="to-fix-the-preceding-program-you-must-serialize-access-to-call-">To fix the preceding program, you must <code>serialize</code> access to <code>call( )</code>.</h3><p>That is, you must restrict its access to only one thread at a time. To do this, you simply need to precede call( )’s definition with the keyword synchronized, as shown here:</p><pre><code class="language-java">class Callme {
+	synchronized void call(String msg) {
+	...</code></pre><p>This prevents other threads from entering <code>call( )</code> while another thread is using it.</p><p>After <code>synchronized</code> has been added to <code>call( )</code>, the output of the program is as follows:</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_12.00.27_PM.png" alt="Screenshot 2025-12-15 at 12.00.27 PM.png"></figure><h2 id="the-synchronized-statement">The synchronized Statement</h2><p>This is the general form of the synchronized statement:</p><pre><code class="language-java">synchronized(objRef) {
+	// statements to be synchronized
+}</code></pre><p>Here is an alternative version of the preceding example, using a synchronized block within the <code>run( )</code> method:</p><pre><code class="language-java">// This program uses a synchronized block.
+class Callme {
+	
+	void call(String msg) {
+	
+	System.out.print(&quot;[&quot; + msg);
+	
+	try {
+		Thread.sleep(1000);
+	} catch (InterruptedException e) {
+		System.out.println(&quot;Interrupted&quot;);
+	}
+	
+	System.out.println(&quot;]&quot;);
+	}
+	
+}
+
+class Caller implements Runnable {
+	
+	String msg;
+	Callme target;
+	Thread t;
+
+	public Caller(Callme targ, String s) {
+		target = targ;
+		msg = s;
+		t = new Thread(this);
+		t.start();
+	}
+	
+	// synchronize calls to call()
+	public void run() {
+		synchronized(target) { // synchronized block
+			target.call(msg);
+		}
+	}
+}
+
+class Synch1 {
+	public static void main(String args[]) {
+		Callme target = new Callme();
+		Caller ob1 = new Caller(target, &quot;Hello&quot;);
+		Caller ob2 = new Caller(target, &quot;Synchronized&quot;);
+		Caller ob3 = new Caller(target, &quot;World&quot;);
+		// wait for threads to end
+		try {
+			ob1.t.join();
+			ob2.t.join();
+			ob3.t.join();
+		} catch(InterruptedException e) {
+			System.out.println(&quot;Interrupted&quot;);
+		}
+	}
+}</code></pre><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body">this way is used for classes does not use synchronized methods.
+Further, this class was not created by you, but by a third party, and you do not have access to the source code.</div></aside><h1 id="interthread-communication">Interthread Communication</h1><p>multithreading replaces event loop programming by dividing your tasks into discrete, logical units.</p><p>Threads also provide a secondary benefit: they do away with polling.</p><blockquote><code>Polling</code> is usually implemented by a loop that is used to check some condition</blockquote><p>repeatedly. This wastes CPU time!</p><blockquote></blockquote><p>Java includes an elegant interprocess communication mechanism via the <code>wait( )</code>, <code>notify( )</code>, and <code>notifyAll( )</code> methods.</p><p>All three methods can be called only from within a <code>synchronized</code> context.</p><p>the rules for using these methods are:</p><ul><li><code>wait( )</code> tells the calling thread to give up the monitor and go to sleep until some other thread enters the same monitor and calls <code>notify( )</code> or <code>notifyAll( )</code>.</li><li><code>notify( )</code> wakes up a thread that called <code>wait( )</code> on the same object.</li><li><code>notifyAll( )</code> wakes up all the threads that called <code>wait( )</code> on the same object. One of</li></ul><p>the threads will be granted access.</p><p>These methods are declared within Object, as shown here:</p><pre><code class="language-java">final void wait( ) throws InterruptedException
+final void notify( )
+final void notifyAll( )</code></pre><p>Although <code>wait( )</code> normally waits until <code>notify( )</code> or <code>notifyAll( )</code> is called, *<em>there is a possibility that in very rare cases the waiting thread could be awakened due to a `</em>spurious wakeup`.***</p><blockquote>Oracle recommends that calls to <code>wait( )</code> should take place within a <code>loop</code> that checks the condition on which the thread is waiting. The following example shows this technique.</blockquote><p>class Q stands for class Queue.</p><p>class PC stands for class Producer Consumer.</p><pre><code class="language-java">// An incorrect implementation of a producer and consumer.
+class Q {
+
+	int n;
+	
+	synchronized int get() {
+		System.out.println(&quot;Got: &quot; + n);
+		return n;
+	}
+	
+	synchronized void put(int n) {
+		this.n = n;
+		System.out.println(&quot;Put: &quot; + n);
+	}
+}
+
+class Producer implements Runnable {
+	
+	Q q;
+	
+	Producer(Q q) {
+		this.q = q;
+		new Thread(this, &quot;Producer&quot;).start();
+	}
+	
+	public void run() {
+		int i = 0;
+		while(true) {
+			q.put(i++);
+		}
+	}
+}
+
+class Consumer implements Runnable {
+
+	Q q;
+
+	Consumer(Q q) {
+		this.q = q;
+		new Thread(this, &quot;Consumer&quot;).start();
+	}
+	
+	public void run() {
+		while(true) {
+			q.get();
+		}
+	}
+}
+
+class PC {
+	public static void main(String args[]) {
+		Q q = new Q();
+		new Producer(q);
+		new Consumer(q);
+		System.out.println(&quot;Press Control-C to stop.&quot;);
+	}
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_12.32.53_PM.png" alt="Screenshot 2025-12-15 at 12.32.53 PM.png"></figure><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body">As you can see, after the producer put 1, the consumer started and got the same 1 five times in a row. Then, the producer resumed and produced 2 through 7 without letting the consumer have a chance to consume them. The proper way to write this program in Java is to use wait( ) and notify( ) to signal in both directions, as shown here:</div></aside><pre><code class="language-java">class Q {
+	
+	int n;
+	boolean valueSet = false;
+
+	synchronized int get() {
+		while(!valueSet)
+		try {
+			wait();
+		} catch(InterruptedException e) {
+			System.out.println(&quot;InterruptedException caught&quot;);
+		}
+		System.out.println(&quot;Got: &quot; + n);
+		valueSet = false;
+		notify();
+		return n;
+	}
+	
+	synchronized void put(int n) {
+			while(valueSet)
+			try {
+				wait();
+			} catch(InterruptedException e) {
+				System.out.println(&quot;InterruptedException caught&quot;);
+			}
+			this.n = n;
+			valueSet = true;
+			System.out.println(&quot;Put: &quot; + n);
+			notify();
+		}
+	}
+	
+	class Producer implements Runnable {
+		
+		Q q;
+		
+		Producer(Q q) {
+			this.q = q;
+			new Thread(this, &quot;Producer&quot;).start();
+		}
+		
+		public void run() {
+			int i = 0;
+			while(true) {
+				q.put(i++);
+			}
+		}
+	}
+	
+class Consumer implements Runnable {
+	
+	Q q;
+	
+	Consumer(Q q) {
+		this.q = q;
+		new Thread(this, &quot;Consumer&quot;).start();
+	}
+	
+	public void run() {
+		while(true) {
+			q.get();
+		}
+	}
+}
+
+class PCFixed {
+	public static void main(String args[]) {
+		Q q = new Q();
+		new Producer(q);
+		new Consumer(q);
+		System.out.println(&quot;Press Control-C to stop.&quot;);
+	}
+}	</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_7.33.46_PM.png" alt="Screenshot 2025-12-15 at 7.33.46 PM.png"></figure><h1 id="deadlock">Deadlock</h1><p>*<em>`</em>deadlock<em>`</em>*, is when two threads have a circular dependency on a pair of synchronized objects.</p><p>Deadlock is a difficult error to debug for two reasons:</p><ul><li>In general, it occurs only rarely, when the two threads time-slice in just the right way.</li><li>It may involve more than two threads and two synchronized objects. (That is,</li></ul><p>deadlock can occur through a more convoluted sequence of events than just described.)</p><pre><code class="language-java">// An example of deadlock.
+class A {
+	synchronized void foo(B b) {
+			String name = Thread.currentThread().getName();
+			System.out.println(name + &quot; entered A.foo&quot;);
+			
+			try {
+				Thread.sleep(1000);
+			} catch(Exception e) {
+				System.out.println(&quot;A Interrupted&quot;);
+			}
+			
+			System.out.println(name + &quot; trying to call B.last()&quot;);
+			b.last();
+		}
+		
+		synchronized void last() {
+			System.out.println(&quot;Inside A.last&quot;);
+		}
+}
+
+class B {
+	synchronized void bar(A a) {
+		
+		String name = Thread.currentThread().getName();
+		System.out.println(name + &quot; entered B.bar&quot;);
+		
+		try {
+			Thread.sleep(1000);
+		} catch(Exception e) {
+			System.out.println(&quot;B Interrupted&quot;);
+		}
+		
+		System.out.println(name + &quot; trying to call A.last()&quot;);
+		a.last();	
+	}
+	
+	synchronized void last() {
+		System.out.println(&quot;Inside A.last&quot;);
+	}
+}
+
+class Deadlock implements Runnable {
+	
+	A a = new A();
+	B b = new B();
+	
+	Deadlock() {
+		Thread.currentThread().setName(&quot;MainThread&quot;);
+		Thread t = new Thread(this, &quot;RacingThread&quot;);
+		t.start();
+		a.foo(b); // get lock on a in this thread.
+		System.out.println(&quot;Back in main thread&quot;);
+	}
+	
+	public void run() {
+		b.bar(a); // get lock on b in other thread.
+		System.out.println(&quot;Back in other thread&quot;);
+	}
+		
+	public static void main(String args[]) {
+		new Deadlock();
+	}
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_7.52.06_PM.png" alt="Screenshot 2025-12-15 at 7.52.06 PM.png"></figure><h1 id="suspending-resuming-and-stopping-threads">Suspending, Resuming, and Stopping Threads</h1><p>Sometimes, suspending execution of a thread is useful. For example, a separate thread can be used to display the time of day. If the user doesn’t want a clock, then its thread can be suspended. Whatever the case, suspending a thread is a simple matter. Once suspended, restarting the thread is also a simple matter.</p><p>The following example illustrates how the wait( ) and notify( ) methods that are inherited from Object can be used to control the execution of a thread. Let us consider its operation.</p><p>The <code>NewThread</code> class contains a <code>boolean</code> instance variable named <code>suspendFlag</code>, which is used to control the execution of the thread.</p><p>It is initialized to false by theconstructor.</p><p>The <code>run( )</code> method contains a synchronized statement block that checks <code>suspendFlag</code>.</p><p>If that variable is true, the <code>wait( )</code> method is invoked to suspend the execution of the thread.</p><p>The <code>mysuspend( )</code> method sets <code>suspendFlag</code> to <code>true</code>.</p><p>The <code>myresume( )</code> method sets <code>suspendFlag</code> to <code>false</code> and invokes <code>notify( )</code> to wake up the thread.</p><p>Finally, the <code>main( )</code> method has been modified to invoke the <code>mysuspend( )</code> and <code>myresume( )</code> methods.</p><pre><code class="language-java">// Suspending and resuming a thread the modern way.
+class NewThread implements Runnable {
+	
+	String name; // name of thread
+	Thread t;
+	boolean suspendFlag;
+	
+	NewThread(String threadname) {
+		name = threadname;
+		t = new Thread(this, name);
+		System.out.println(&quot;New thread: &quot; + t);
+		suspendFlag = false;
+		t.start(); // Start the thread
+	}
+	
+	// This is the entry point for thread.
+	public void run() {
+		
+		try {
+			for(int i = 15; i &gt; 0; i--) {
+				System.out.println(name + &quot;: &quot; + i);
+				Thread.sleep(200);
+				
+				synchronized(this) {
+					while(suspendFlag) {
+						wait();
+					}
+				}
+			}
+		} catch (InterruptedException e) {
+			System.out.println(name + &quot; interrupted.&quot;);
+		}
+		System.out.println(name + &quot; exiting.&quot;);
+	}
+	
+	synchronized void mysuspend() {
+			suspendFlag = true;
+		}
+	
+	synchronized void myresume() {
+			suspendFlag = false;
+			notify();
+		}
+}
+
+class SuspendResume {
+	public static void main(String args[]) {
+		
+		NewThread ob1 = new NewThread(&quot;One&quot;);
+		NewThread ob2 = new NewThread(&quot;Two&quot;);
+		
+		try {
+			Thread.sleep(1000);
+			ob1.mysuspend();
+			System.out.println(&quot;Suspending thread One&quot;);
+			Thread.sleep(1000);
+			ob1.myresume();
+			System.out.println(&quot;Resuming thread One&quot;);
+			ob2.mysuspend();
+			System.out.println(&quot;Suspending thread Two&quot;);
+			Thread.sleep(1000);
+			ob2.myresume();
+			System.out.println(&quot;Resuming thread Two&quot;);
+		} catch (InterruptedException e) {
+			System.out.println(&quot;Main thread Interrupted&quot;);
+		}
+		
+		// wait for threads to finish
+		try {
+			System.out.println(&quot;Waiting for threads to finish.&quot;);
+			ob1.t.join();
+			ob2.t.join();
+		} catch (InterruptedException e) {
+			System.out.println(&quot;Main thread Interrupted&quot;);
+		}
+		
+		System.out.println(&quot;Main thread exiting.&quot;);
+	}
+}
+	</code></pre><h1 id="obtaining-a-threads-state">Obtaining A Thread’s State</h1><p>As mentioned earlier in this chapter, a thread can exist in a number of different states. You can obtain the current state of a thread by calling the getState( ) method defined by Thread. It is shown here:</p><pre><code class="language-java">Thread.State getState( )</code></pre><p>It returns a value of type <code>Thread.State</code> that indicates the state of the thread at the time at which the call was made.</p><table><thead><tr><th>Value</th><th>State</th></tr></thead><tbody><tr><td>BLOCKED</td><td>A thread that has suspended execution because it is waiting to acquire a lock.</td></tr><tr><td>NEW</td><td>A thread that has not begun execution.</td></tr><tr><td>RUNNABLE</td><td>A thread that either is currently executing or will execute when it</td></tr></tbody></table><p>gains access to the CPU. |</p><p>| TERMINATED | A thread that has completed execution. |</p><p>| TIMED_WAITING  | A thread that has suspended execution for a specified period of</p><p>time, such as when it has called <code>sleep( )</code>. This state is also entered when a timeout version of <code>wait( )</code> or <code>join( )</code> is called. |</p><p>| WAITING | A thread that has suspended execution because it is waiting for</p><p>some action to occur. For example, it is waiting because of a call to a non-timeout version of <code>wait( )</code> or <code>join( )</code>. |</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-16_at_1.28.01_PM.png" alt="Screenshot 2025-12-16 at 1.28.01 PM.png"></figure><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body"># Enumerations
+an *<em>`</em>enumeration<em>`</em>* is a list of named constants.
+``<code>java
+// An enumeration of apple varieties.
+enum Apple {
+Jonathan, GoldenDel, RedDel, Winesap, Cortland
+}
+// other Example :
+enum ThreadStates {
+BLOCKED, NEW, RUNNABLE, TERMINATED, TIMED_WAITING, WAITING
+}
+</code>``</div></aside><h1 id="the-concurrency-utilities">The Concurrency Utilities</h1><p>the term concurrent program refers to a program that makes extensive, integral use of concurrently executing threads.</p><p>To begin to handle the needs of a concurrent program, <code>JDK 5</code> added the <code>concurrency utilities</code>, also commonly referred to as the <code>concurrent API</code> .</p><p>The most important addition was the Fork/Join Framework. The <code>Fork/Join Framework</code> facilitates the creation of programs that make use of multiple processors (such as those found in multicore systems). Thus, it streamlines the development of programs in  which two or more pieces execute with true simultaneity (that is, true parallel execution), not just time-slicing.</p><h2 id="the-concurrent-api-packages">The Concurrent API Packages</h2><p>The concurrency utilities are contained in the java.util.concurrent package and in its two sub-packages:</p><ul><li><code>java.util.concurrent</code></li><li><code>java.util.concurrent.atomic</code> .</li><li><code>java.util.concurrent.locks</code>.</li></ul><p><a href="/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/multiple-threads-sheet">Multiple Threads Sheet</a></p>

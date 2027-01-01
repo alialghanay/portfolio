@@ -21,7 +21,7 @@ pnpm notes:build   # regenerate content/ + notes/ + public/notes-assets/
 
 There is no test runner, no test files, and no testing dependency. `pnpm lint && pnpm build` are the only quality gates — run both before declaring work done.
 
-`pnpm notes:build` shells out to `node ../octospace/packages/cli/dist/bin.js`, so it needs the sibling [Octospace](../octospace) checkout built (`pnpm build` there) and a Notion export at `docs/notion_notes/`. Without those it fails; the rest of the site builds fine without it.
+`pnpm notes:build` shells out to `node ../octospace/packages/cli/dist/bin.js`, so it needs the sibling [Octospace](../octospace) checkout built (`pnpm build` there) and the Notion export at `docs/notion_notes/` (committed). Without Octospace it fails; the site itself, notes included, builds fine from the committed output.
 
 ## Architecture
 
@@ -61,13 +61,15 @@ Anchor ids (`home`, `projects`, `experience`, `about`, `certifications`, `notes`
 
 ### Notes pipeline
 
-`content/`, `notes/`, and `public/notes-assets/` are generated — never hand-edit them. All of it is gitignored except the bachelor's section (`notes/bachelor*` and `public/notes-assets/bachelor/`), which is committed; the Notion (MSSD) notes are absent on a fresh clone.
+`content/`, `notes/`, and `public/notes-assets/` are generated — never hand-edit them. The built pages (`notes/`), their images (`public/notes-assets/`) and `content/migration-manifest.json` are committed, along with the Notion export in `docs/notion_notes/`, so both the MSSD and bachelor's notes work on a fresh clone. The rest of `content/` and `notes/assets/` are intermediate and gitignored.
+
+The repo is public. Other students' email addresses in the MSSD "Lect#4 Networking" note were replaced with `studentN@example.com`; a fresh Notion export brings them back, so replace them again before committing one.
 
 `src/app/[locale]/notes/[[...slug]]/page.tsx` reads the filesystem at build time: it walks `notes/**.html` for `generateStaticParams`, and injects the matching fragment with `dangerouslySetInnerHTML` after rewriting site-absolute `href="/..."` to `/{locale}/notes/...`. Fragment styling is the `.notes-content` block in `globals.css` plus the KaTeX stylesheet imported in that page. The sidebar/breadcrumbs come from a different artifact: `src/lib/utils/notes-tree.ts` merges `content/migration-manifest.json` (Notion) and `notes/bachelor-manifest.json` (committed) into a tree. Both the manifest and the fragments degrade gracefully when missing (`loadManifest()` returns `null`, `/notes` shows an empty-state), which is why the site still builds without running the pipeline.
 
 The bachelor's section (`/notes/bachelor`) does not come from Notion. `scripts/bachelor/build.mjs`, run by `pnpm notes:build` after the migration, generates it from `scripts/bachelor/courses.mjs` (courses) and `volumes.mjs` (titles and introductions, in the voice of the MSSD notes) and writes `notes/bachelor-manifest.json`. It writes each page as `page.md` plus `page.ar.md`; `/ar` serves the `.ar.html` fragment when one exists, and manifest entries may carry per-locale `titles` and an `order`. Courses are listed in transcript order, grouped by semester studied (not by the university's plan). The graduation project (`ITSE500`) is flagged `body: true`, so its page comes from `scripts/bachelor/pages/ITSE500.md` and `.ar.md`. Images and the PDF in `scripts/bachelor/pages/ITSE500/` are published with it; write `{{files}}/x.png` for an image and `/notes-assets/{{files}}/x.pdf` for a download. The PDF is a redacted copy of the graduation report (student numbers, and personal data in screenshots); don't replace it with the original. To add notes to any other course, create `scripts/bachelor/notes/<CODE>.md` (optionally `<CODE>.ar.md`) and rebuild. `scripts/collect_uot_program.py` is the one-off Safari collector used to research the course list; its output is gitignored.
 
-Deployment: Vercel serves only the committed bachelor's section. After changing anything in `scripts/bachelor/`, run `pnpm notes:build` and commit the regenerated `notes/bachelor*` and `public/notes-assets/bachelor/` too.
+Deployment: Vercel serves the committed notes. After changing anything in `scripts/bachelor/` or `docs/notion_notes/`, run `pnpm notes:build` and commit the regenerated `notes/`, `public/notes-assets/` and `content/migration-manifest.json` too.
 
 ### Theming
 
@@ -92,7 +94,7 @@ Shared presentational pieces live alongside the shadcn primitives: `src/componen
 3. **Its file tree is incomplete.** Missing: `src/app/[locale]/projects/page.tsx`, `src/components/notes/`, `src/lib/content.ts`, `src/lib/constants/ar/`, and `src/lib/utils/notes-tree.ts`.
 4. **`/notes` is a React index of top-level volumes** (`volume-list.tsx`), not the `mssd` fragment.
 5. **The theming section omits the `hsl()` requirement** described under Theming above.
-6. **Only `docs/notion_notes/` is gitignored**, not all of `docs/`. The `motion` package it lists is not a dependency; import from `framer-motion`.
+6. **`docs/` is not gitignored**, and `docs/notion_notes/` is committed. The `motion` package it lists is not a dependency; import from `framer-motion`.
 
 ## Working notes in the repo
 
