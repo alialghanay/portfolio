@@ -183,6 +183,26 @@
   }
 }
 
+/* framer-motion's start states (`opacity:0`, an undrawn route) are in the server
+   HTML, so content would stay hidden if the scripts never ran. Until
+   MotionProvider marks the page as hydrated, reveal it after 3s, or at once when
+   scripting is off. CSS animations override inline styles. */
+@keyframes reveal-without-js {
+  to {
+    opacity: 1;
+    transform: none;
+    stroke-dasharray: none;
+  }
+}
+html:not([data-hydrated]) :is([style*="opacity:0"], #route-drawn path) {
+  animation: reveal-without-js 0.01ms 3s forwards;
+}
+@media (scripting: none) {
+  html:not([data-hydrated]) :is([style*="opacity:0"], #route-drawn path) {
+    animation-delay: 0s;
+  }
+}
+
 /* Octospace-generated notes fragments (rendered via dangerouslySetInnerHTML) */
 @layer components {
   .notes-content {
