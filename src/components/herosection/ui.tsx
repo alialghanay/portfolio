@@ -1,11 +1,10 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { ArrowDown, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import JourneyMap from "./journey-map";
 import SocialLinks from "@/components/ui/social-links";
 import { Link } from "@/lib/utils/i18n/navigation";
 
@@ -42,22 +41,7 @@ export default function HeroSection() {
         </div>
 
         <figure className="order-first w-full max-w-sm md:order-none md:max-w-none">
-          <motion.div
-            initial={{ scale: 1.04 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden rounded-3xl"
-          >
-            <Image
-              src="/portrait.jpg"
-              alt={t("portraitAlt")}
-              width={613}
-              height={766}
-              sizes="(min-width: 768px) 440px, 384px"
-              preload
-              className="h-auto w-full"
-            />
-          </motion.div>
+          <JourneyMap />
           <figcaption className="mt-4 space-y-1.5 text-sm text-muted-foreground">
             <p className="flex items-center gap-2">
               <MapPin aria-hidden="true" className="size-4 shrink-0" />
