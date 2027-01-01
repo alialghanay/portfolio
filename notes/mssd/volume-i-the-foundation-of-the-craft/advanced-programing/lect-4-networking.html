@@ -1,0 +1,373 @@
+<h1 id="lect4-networking">Lect#4 Networking</h1><p>one of the most important reasons that Java is the premier language for network programming are the classes defined in the <a href="http://java.net/">`java.net`</a> package.</p><p>It is important to emphasize that networking is a very large and at times complicated topic. It is not possible for this Notes to discuss all of the capabilities contained in <a href="http://java.net/">`java.net`</a>.</p><h1 id="networking-basics">Networking Basics</h1><p>A <code>socket</code> identifies an endpoint in a network.</p><p>Sockets are at the foundation of modern networking because a socket allows a single computer to serve many different clients at once.</p><p>a <code>port</code>  is a numbered socket on a particular machine.</p><p>A <code>server</code> process is said to <code>listen</code> to a <code>port</code> until a <code>client</code> connects to it.</p><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body">A server is allowed to accept multiple clients connected to the same port number, although each session is unique.
+To manage multiple client connections, a server process must be multithreaded or have some other means of multiplexing the simultaneous I/O.</div></aside><p>Socket communication takes place via a protocol.</p><p>*<em>`</em>Internet Protocol (IP)<em>`</em>* is a low-level routing protocol that breaks data into small packets and sends them to an address across a network.</p><p>*<em>`</em>Transmission Control Protocol (TCP)<em>`</em>* is a higher-level protocol that manages to robustly string together these packets, sorting and retransmitting them as necessary to reliably transmit data.</p><p>*<em>`</em>User Datagram Protocol (UDP)<em>`</em>*, sits next to TCP and can be used directly to support fast, connectionless, unreliable transport of packets.</p><h1 id="the-networking-classes-and-interfaces">The Networking Classes and Interfaces</h1><h3 id="the-classes-contained-in-the-javanet-package-are-shown-here">The classes contained in the <a href="http://java.net/">`java.net`</a> package are shown here:</h3><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.23.14_PM.png" alt="Screenshot 2025-12-16 at 9.23.14 PM.png"></figure><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.23.36_PM.png" alt="Screenshot 2025-12-16 at 9.23.36 PM.png"></figure><h3 id="the-javanet-packages-interfaces-are-listed-here">The <a href="http://java.net/">`java.net`</a> package’s interfaces are listed here:</h3><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.24.35_PM.png" alt="Screenshot 2025-12-16 at 9.24.35 PM.png"></figure><h2 id="inetaddress"><code>InetAddress</code></h2><p>The <code>InetAddress</code> class is used to encapsulate both the numerical IP address and the domain name for that address.</p><h3 id="factory-methods">Factory Methods</h3><p>The <code>InetAddress</code> class has no visible constructors. To create an <code>InetAddress</code> object, you have to use one of the available factory methods.</p><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body">*<em>`</em>Factory methods<em>`</em>* are merely a convention whereby static methods in a class return an instance of that class.</div></aside><p>Three commonly used <code>InetAddress</code> factory methods are shown here:</p><pre><code class="language-java">static InetAddress getLocalHost() throws UnknownHostException
+static InetAddress getByName(String hostName) throws UnknownHostException
+static InetAddress[] getAllByName(String hostName) throws UnknownHostException
+static InetAddress getByAddress(byte[] ipv4OrIpv6) throws UnknownHostException</code></pre><p>The following example prints the addresses and names of the local machine and two Internet web sites:</p><pre><code class="language-java">// Demonstrate InetAddress.
+import java.net.*;
+
+class InetAddressTest {
+	
+	public static void main(String args[]) throws UnknownHostException {
+		
+		InetAddress Address = InetAddress.getLocalHost();
+		System.out.println(Address);
+		
+		Address = InetAddress.getByName(&quot;www.HerbSchildt.com&quot;);
+		System.out.println(Address);
+		
+		InetAddress SW[] = InetAddress.getAllByName(&quot;www.nba.com&quot;);
+		
+		for (int i=0; i&lt;SW.length; i++)
+		System.out.println(SW[i]);
+	}
+}</code></pre><p>Here is the output produced by this program. (Of course, the output you see may be slightly different.)</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.37.55_PM.png" alt="Screenshot 2025-12-16 at 9.37.55 PM.png"></figure><h3 id="instance-methods">Instance Methods</h3><p>The <code>InetAddress</code> class has several other methods, which can be used on the objects returned by the methods just discussed. Here are some of the more commonly used methods:</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.39.38_PM.png" alt="Screenshot 2025-12-16 at 9.39.38 PM.png"></figure><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.40.01_PM.png" alt="Screenshot 2025-12-16 at 9.40.01 PM.png"></figure><h1 id="tcpip-client-sockets">TCP/IP Client Sockets</h1><p>TCP/IP sockets are used to implement reliable, bidirectional, persistent, point-to-point, stream-based connections between hosts on the Internet.</p><p>There are two kinds of TCP sockets in Java. One is for servers, and the other is for clients.</p><p>The <code>ServerSocket</code> class is designed to be a &quot;listener,&quot; which waits for clients to connect before doing anything.</p><p>The <code>Socket</code> class is for clients. It is designed to connect to server sockets and initiate protocol exchanges.</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.44.50_PM.png" alt="Screenshot 2025-12-16 at 9.44.50 PM.png"></figure><p>Socket defines several instance methods.</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.45.25_PM.png" alt="Screenshot 2025-12-16 at 9.45.25 PM.png"></figure><p>You can gain access to the input and output streams associated with a Socket by use of the <code>getInputStream( )</code> and <code>getOuptutStream( )</code> methods.</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.46.29_PM.png" alt="Screenshot 2025-12-16 at 9.46.29 PM.png"></figure><p>here’s an example of server client program:</p><ul><li>Client Class</li></ul><pre><code class="language-java">/* A simple client with a single window, two textfields and buttons
+The buttons: disconnect from the server, send the employee name in the textfield to the server
+The server will send the email address which is shown in the second textfield.
+*/
+// Prof. Mahmoud Eljadid
+import java.awt.*;
+import java.awt.event.*;
+import java.io.*;
+import java.net.*;
+
+public class Client extends Frame implements ActionListener {
+
+    TextField userName, emailAddress;
+    Button startProcessing, quit;
+
+    InputStream is = null;
+    OutputStream os = null;
+    PrintWriter pw = null;
+    BufferedReader br = null;
+    Socket s;
+
+    Client(String title) {
+        super(title);
+        userName = new TextField(10);
+        emailAddress = new TextField(20);
+        startProcessing = new Button(&quot;Start&quot;);
+        quit = new Button(&quot;Quit&quot;);
+        setLayout(new GridLayout(4, 1));
+        add(new Label(&quot;User Name&quot;));
+        add(userName);
+        add(new Label(&quot;Email Address&quot;));
+        add(emailAddress);
+        add(startProcessing);
+        add(quit);
+        setSize(150, 300);
+        setVisible(true);
+
+        startProcessing.addActionListener(this);
+        quit.addActionListener(this);
+
+//Set up connection to the server on the loop back address
+//and the same port number as the server is expecting
+
+        try {
+            s = new Socket(&quot;127.0.0.1&quot;, 2000);
+            is = s.getInputStream();
+            os = s.getOutputStream();
+
+            pw = new PrintWriter(os, true);
+            br = new BufferedReader(new InputStreamReader(is));
+        } catch (IOException e) {
+            System.out.println(&quot;Error connecting with the server &quot; + e);
+        }
+    }
+
+    public void actionPerformed(ActionEvent ae) {
+        String buttonTest = ae.getActionCommand();
+        String typeName;
+        String receivedAddress;
+        try {
+            if (buttonTest.equals(&quot;Quit&quot;)) {
+                pw.println(&quot;Existing from server&quot;);
+                pw.println(&quot;Exit&quot;);
+                is.close();
+                os.close();
+                pw.close();
+                br.close();
+                s.close();
+                System.exit(0);
+            }
+            if (buttonTest.equals(&quot;Start&quot;)) {
+                typeName = userName.getText();
+
+//send to the server
+                pw.println(typeName);
+
+//Receive reply
+                receivedAddress = br.readLine();
+
+                emailAddress.setText(receivedAddress);
+            }
+        } catch (IOException e) {
+            System.out.println(&quot;problem connecting  the server  to send/receive&quot;);
+        }
+
+    }
+
+    public static void main(String[] args) {
+        Client a = new Client(&quot;Client Example&quot;);
+    }
+}
+</code></pre><ul><li>Server class</li></ul><pre><code class="language-java">// A sample server
+// Prof. Mahmoud Eljadid
+
+import java.io.*;
+import java.util.*;
+import java.net.*;
+
+public class Server {
+
+    public static void main(String args[]) {
+        //Stream definition for connection
+        InputStream is = null;
+        OutputStream os = null;
+
+        //writers and readers for communication
+        PrintWriter pw = null;
+        BufferedReader br = null;
+
+        int connectionCount = 0;  // Count of Clients connecting
+        String lineRead = &quot;&quot;;      // String read from client
+        Object o;                // Used for assessing Hashtable
+        String reply = &quot;&quot;;         // Reply to be sent to the Client
+
+        System.out.println(&quot; server starting &quot;);
+
+        //Set up the Hashtable
+        Hashtable names = new Hashtable();
+        names.put(&quot;Fred Smith&quot;, &quot;F.Smith@cov.ac.uk&quot;);
+        names.put(&quot;Joe Bloggs&quot;, &quot;J.Bloggs@cov.ac.uk&quot;);
+        System.out.println(&quot;Database done&quot;);
+
+        //Establish server socket
+        try {
+            ServerSocket ss = new ServerSocket(2000);
+            while (true) {
+                Socket s = ss.accept();
+                connectionCount++;
+                is = s.getInputStream();
+                os = s.getOutputStream();
+                pw = new PrintWriter(os, true);
+                br = new BufferedReader(new InputStreamReader(is));
+                System.out.println(&quot;System set up&quot;);
+
+                //Read and process names until the client tells the server
+                //the service is no longer required.
+
+                lineRead = &quot;&quot;;
+                while (true) {
+                    lineRead = br.readLine();
+                    if (lineRead.equals(&quot;Exit&quot;)) break;
+                    o = names.get(lineRead);
+                    if (o == null) reply = &quot;User not known&quot;;
+                    else reply = (String) o;
+                    pw.println(reply);
+                }
+
+                pw.close();
+                br.close();
+                is.close();
+                os.close();
+                System.out.println(&quot;Closed down&quot;);
+            }
+        } catch (IOException e) {
+            System.out.println(&quot;Trouple with connection&quot; + e);
+        }
+    }
+}</code></pre><p>when executing the server then the client the following Results happens:</p><ul><li>on Server:</li></ul><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_10.02.44_PM.png" alt="Screenshot 2025-12-16 at 10.02.44 PM.png"></figure><ul><li>on Client:</li></ul><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_10.02.00_PM.png" alt="Screenshot 2025-12-16 at 10.02.00 PM.png"></figure><h2 id="multithreads-networking">MultiThreads Networking</h2><p>However, this code cannot serve more than one client at a time, so we can modify the server to handle multiple threads, as shown below.</p><pre><code class="language-java">// A Multi Thread Server
+// Prof. Mahmoud Eljadid
+// Edited by Ali Mohamed Al-Ghanay, 2025-11-05.
+// Implemented Runnable interface for multithreading
+import java.io.*;
+import java.util.*;
+import java.net.*;
+
+public class Server implements Runnable{
+
+   public static void main(String args[] ) {
+       System.out.println(&quot; server starting...&quot;);
+       names = new Hashtable();
+       names.put(&quot;Fred Smith&quot;,&quot;F.Smith@cov.ac.uk&quot;);
+       names.put(&quot;Joe Bloggs&quot;,&quot;J.Bloggs@cov.ac.uk&quot;);
+       names.put(&quot;علي الغناي&quot;, &quot;a.al-ghanay@uot.edu.ly&quot;);
+       names.put(&quot;محمد الزنتاني&quot;, &quot;student1@example.com&quot;);
+       names.put(&quot;أحمد الكيلاني&quot;, &quot;student2@example.com&quot;);
+       names.put(&quot;عبدالله المصراتي&quot;, &quot;student3@example.com&quot;);
+       names.put(&quot;خالد الدرسي&quot;, &quot;student4@example.com&quot;);
+       names.put(&quot;محمود الترهوني&quot;, &quot;student5@example.com&quot;);
+       names.put(&quot;طارق الورفلي&quot;, &quot;student6@example.com&quot;);
+       names.put(&quot;أنس العمامي&quot;, &quot;student7@example.com&quot;);
+       System.out.println(&quot;Database done&quot;);
+       try{
+           //Establish server socket
+           ServerSocket ss = new ServerSocket(2000);
+           while(true) {
+               Socket s = ss.accept();
+               new Thread(new Server(s)).start();
+           }
+       } catch (IOException e) {
+           System.out.println(&quot;Error setting up server &quot;+e);
+       }
+   }
+
+   private static Hashtable names;
+   private static int connectionCount=0;
+   private Socket socket;
+
+   public Server(Socket socket) {
+       this.socket = socket;
+   }
+
+   @Override
+   public void run() {
+       PrintWriter  pw=null;
+       InputStream  is=null;
+       OutputStream  os=null;
+       BufferedReader  br=null;
+       String lineRead=&quot;&quot;;      // String read from Client
+       Object o;                // Used for assessing Hashtable
+       String reply=&quot;&quot;;         // Reply to be sent to the Client
+
+       try {
+           connectionCount++;
+           System.out.println(&quot;count of connections:&quot; + connectionCount);
+           is=socket.getInputStream();
+           os=socket.getOutputStream();
+           pw=new PrintWriter(os,true);
+           br=new BufferedReader(new InputStreamReader(is));
+           System.out.println(&quot;Thread &quot;+Thread.currentThread().getName()+&quot; connected&quot;);
+           //Read and thread names until the client tells the server
+           //the thread is no longer required.
+           lineRead=&quot;&quot;;
+           while(true){
+               lineRead=br.readLine();
+               if(lineRead.equals(&quot;Exit&quot;)) break;
+               o=names.get(lineRead);
+               if(o==null)reply=&quot;User not known&quot;;
+               else reply=(String)o;
+               pw.println(reply);
+           }
+           pw.close();
+           br.close();
+           is.close();
+           os.close();
+           System.out.println(&quot;Closed down&quot;);
+       } catch (IOException e) {
+           System.out.println(&quot;Error setting up server &quot;+e);
+       }
+
+   }
+}</code></pre><p>To test whether this works or not, in the main static method of the client class, we can simulate more than one client by creating more than one object of the client class, as follows:</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/image.png" alt="image.png"></figure><p>The output we get in the server console is:</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/image%201.png" alt="image.png"></figure><h2 id="url">URL</h2><p>One of the most important aspects of the Web is that Tim Berners-Lee devised a scalable way to locate all of the resources of the Net. Once you can reliably name anything and everything, it becomes a very powerful paradigm. The Uniform Resource Locator (URL) does exactly that.</p><p>One commonly used form specifies the URL with a string that is identical to what you see displayed in a browser:</p><pre><code class="language-java">URL(String urlSpecifier) throws MalformedURLException
+URL(String protocolName, String hostName, int port, String path ) throws MalformedURLException
+URL(String protocolName, String hostName, String path) throws MalformedURLException
+URL(URL urlObj, String urlSpecifier) throws MalformedURLException</code></pre><p>The following example creates a URL to a page on <a href="http://herbschildt.com/">HerbSchildt.com</a> and then examines its properties:</p><pre><code class="language-java">// Demonstrate URL.
+import java.net.*;
+class URLDemo {
+	public static void main(String args[]) throws MalformedURLException {
+		
+		URL hp = new URL(http://www.HerbSchildt.com/WhatsNew&quot;);
+		
+		System.out.println(&quot;Protocol: &quot; + hp.getProtocol());
+		System.out.println(&quot;Port: &quot; + hp.getPort());
+		
+		System.out.println(&quot;Host: &quot; + hp.getHost());
+		System.out.println(&quot;File: &quot; + hp.getFile());
+		System.out.println(&quot;Ext:&quot; + hp.toExternalForm());
+	}
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_10.25.34_PM.png" alt="Screenshot 2025-12-16 at 10.25.34 PM.png"></figure><p>Notice that the port is –1; this means that a port was not explicitly set. Given a URL object, you can retrieve the data associated with it. To access the actual bits or content information of a URL, create a URLConnection object from it, using its openConnection( ) method, like this:</p><pre><code class="language-java">urlc = url.openConnection()</code></pre><p>openConnection( ) has the following general form:</p><pre><code class="language-java">URLConnection openConnection( ) throws IOException</code></pre><p>It returns a URLConnection object associated with the invoking URL object. Notice that it may throw an IOException.</p><h2 id="urlconnection">URLConnection</h2><p><code>URLConnection</code> is a general-purpose class for accessing the attributes of a remote resource. Once you make a connection to a remote server, you can use URLConnection to inspect the properties of the remote object before actually transporting it locally.</p><p>These attributes are exposed by the HTTP protocol specification and, as such, only make sense for URL objects that are using the HTTP protocol. URLConnection defines several methods. Here is a sampling:</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_10.28.31_PM.png" alt="Screenshot 2025-12-16 at 10.28.31 PM.png"></figure><p>The following example creates a <code>URLConnection</code> using the <code>openConnection( )</code> method of a <code>URL</code> object and then uses it to examine the document’s properties and content:</p><pre><code class="language-java">class UCDemo {
+	
+	public static void main(String args[]) throws Exception {
+		
+		int c;
+		URL hp = new URL(http://www.internic.net&quot;);
+		URLConnection hpCon = hp.openConnection();
+		
+		// get date
+		long d = hpCon.getDate();
+		if(d==0) System.out.println(&quot;No date information.&quot;);
+		else System.out.println(&quot;Date: &quot; + new Date(d));
+		
+		// get content type
+		System.out.println(&quot;Content-Type: &quot; + hpCon.getContentType());
+		
+		// get expiration date
+		d = hpCon.getExpiration();
+		if(d==0) System.out.println(&quot;No expiration information.&quot;);
+		else System.out.println(&quot;Expires: &quot; + new Date(d));
+		
+		// get last-modified date
+		d = hpCon.getLastModified();
+		if(d==0) System.out.println(&quot;No last-modified information.&quot;);
+		else System.out.println(&quot;Last-Modified: &quot; + new Date(d));
+		
+		// get content length
+		long len = hpCon.getContentLengthLong();
+		if(len == -1) System.out.println(&quot;Content length unavailable.&quot;);
+		else System.out.println(&quot;Content-Length: &quot; + len);
+		
+		if(len != 0) {
+			System.out.println(&quot;=== Content ===&quot;);
+			InputStream input = hpCon.getInputStream();
+			while (((c = input.read()) != -1)) {
+				System.out.print((char) c);
+			}
+			input.close();
+		} else {
+			System.out.println(&quot;No content available.&quot;);
+		}
+	}
+}</code></pre><h1 id="datagrams">Datagrams</h1><p>*<strong>Datagrams</strong>* are bundles of information passed between machines.</p><p>They are somewhat like a hard throw from a well-trained but blindfolded catcher to the third baseman.</p><p>Once the datagram has been released to its intended target, there is no assurance that it will arrive or even that someone will be there to catch it.</p><p>Likewise, when the datagram is received, there is no assurance that it hasn’t been damaged in transit or that whoever sent it is still there to receive a response.</p><h2 id="datagramsocket">DatagramSocket</h2><p><code>*DatagramSocket*</code> is the mechanism used to send or receive.</p><pre><code class="language-java">DatagramSocket() throws SocketException
+DatagramSocket(int port) throws SocketException
+DatagramSocket(int port, InetAddress ipAddress) throws SocketException
+DatagramSocket(SocketAddress address) throws SocketException</code></pre><h2 id="datagrampackets">DatagramPackets</h2><p><code>*DatagramPacket*</code> object is the data container.</p><pre><code class="language-java">DatagramPacket(byte data [ ], int size)
+DatagramPacket(byte data [ ], int offset, int size)
+DatagramPacket(byte data [ ], int size, InetAddress ipAddress, int port)
+DatagramPacket(byte data [ ], int offset, int size, InetAddress ipAddress, int port)</code></pre><h2 id="a-datagram-example">A Datagram Example</h2><pre><code class="language-java">// Demonstrate datagrams.
+import java.net.*;
+class WriteServer {
+	public static int serverPort = 998;
+	public static int clientPort = 999;
+	public static int buffer_size = 1024;
+	public static DatagramSocket ds;
+	public static byte buffer[] = new byte[buffer_size];
+public static void TheServer() throws Exception {
+	int pos=0;
+	while (true) {
+		int c = System.in.read();
+		switch (c) {
+		case -1:
+			System.out.println(&quot;Server Quits.&quot;);
+ds.close();
+return;
+case &#39;\r&#39;:
+break;
+case &#39;\n&#39;:
+ds.send(new DatagramPacket(buffer,pos,
+InetAddress.getLocalHost(),clientPort));
+pos=0;
+break;
+default:
+buffer[pos++] = (byte) c;
+}
+}
+}
+public static void TheClient() throws Exception {
+while(true) {
+DatagramPacket p = new DatagramPacket(buffer, buffer.length);
+ds.receive(p);
+System.out.println(new String(p.getData(), 0, p.getLength()));
+}
+}
+public static void main(String args[]) throws Exception {
+if(args.length == 1) {
+ds = new DatagramSocket(serverPort);
+TheServer();
+} else {
+ds = new DatagramSocket(clientPort);
+TheClient();
+}
+}
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/telegram-cloud-photo-size-4-5956270211444968473-y.jpg" alt="telegram-cloud-photo-size-4-5956270211444968473-y.jpg"></figure><h2 id="digram-class-relationship">Digram Class Relationship</h2>

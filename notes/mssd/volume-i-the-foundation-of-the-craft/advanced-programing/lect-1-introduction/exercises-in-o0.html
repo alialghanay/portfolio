@@ -1,0 +1,75 @@
+<h1 id="exercises-in-o0">Exercises in O0</h1><h2 id="developing-a-valve-monitor">Developing a valve monitor</h2><p>For this exercise you should develop two classes:</p><ul><li>The first class implements part of the data structure of a system for monitoring the state of the valves in a chemical reactor. A valve can either be off or on. Assume that there will be a number of these valves identified by a valve number starting at zero. A number of methods are required. The constructor takes one argument which is the number of valves associated with the reactor. A method <code>setValve</code> sets a valve to the on state, a method <code>unSetValve</code> sets a valve to the off state, a method <code>isValveSet</code> returns true if a valve is set and false otherwise, and a method <code>isValveUnset</code> returns true if a valve is not set and false otherwise.</li></ul><p>The class template for the code is shown below, where the states are implemented by means of the integers <code>1</code> (on) and <code>0</code> (off) (you could implement the solution in terms of Booleans if you want to):</p><pre><code class="language-java">public class ValveController{
+	int[] valveStates;
+	int noofValves;
+	
+	ValveController (int no) {
+		// Code for constructor
+	}
+		
+	public void setValve (int no) {
+		// Code for setValve
+	}
+	
+	public void unSetValve (int no) {
+		// Code for unSetValve
+	}
+	
+	public boolean isValveset (int no) [
+		// Code for isValveSet
+	}
+	
+	public boolean isValveUnSet (int no) {
+		// Code for isValveUnset
+	}
+
+}</code></pre><ul><li>The second class EnhancedController extends this class by providing a method getTotal which returns with the number of valves which are currently on. The template for this class is shown below:</li></ul><pre><code class="language-java">EnhancedController (int no) {
+	// Code for constructor
+	public int getTotal () {
+		// Code for getTotal ).
+	}
+}</code></pre><p>Insert the paint method shown below into the subclass (contained in the file EnhancedController.java).</p><p>Then develop the code for each of the methods.</p><p>If you have correctly carried out this task you should see the line Correct answer is 3 appear.</p><p>The code for the test method is:</p><pre><code class="language-java">public void paint (Graphics g) (
+	EnhancedController e = new EnhancedController (100);
+	e.setValve (1) ;
+	e.setValve (8);
+	e.setValve (19);
+	e.setValve (33) ;
+	e.setValve (45) ;
+	e.unSetValve (1);
+	e.unSetValve (19);
+	g.drawString (&quot;Correct answer is &quot;+ e.getTotal (), 50, 50) ;
+}</code></pre><h2 id="exercise-developing-an-efficient-stack">Exercise: Developing an efficient stack</h2><h3 id="background">Background</h3><p>A stack is a data structure which implements a first-in last-out queue (<code>FILO</code>) :</p><p>items are removed in the inverse order to which they were added in. The code for a class which implements a stack of integers is shown below. It contains a number of methods: there are two constructors, one of which has an argument which allows the programmer to specify the length of the stack, and there is also the method push, which adds an integer to the stack, a method pop which removes an integer from the stack and a method noOfZeroes which counts the number of zeroes currently stored in the stack.</p><pre><code class="language-java">class Stack {
+	int[] stackContainer;
+	int nextItem, stackSize;
+	Stack () {
+		this(50);
+	}
+	Stack(int size) {
+		nextitem = 0;
+		stackSize = size;
+		stackContainer = new int [size];
+	} 
+	
+	public int pop () { 
+		nextItem--;
+		return stackContainer [nextitem]:
+	}
+	
+	public void push (int val) {
+		stackContainer [nextItem] = vali
+		nextItem++;
+	}
+	
+	public int noInStack() { 
+		 return nextItem;
+	}
+	
+	public int noOfZeroes() {
+        int sum = 0;
+        for (int i = 0; i &lt; nextItem; i++) {
+            if (stackContainer[i] == 0) {
+                sum++;
+            }
+        }
+        return sum;
+    }
+}</code></pre>

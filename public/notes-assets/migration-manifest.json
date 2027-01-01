@@ -1,0 +1,695 @@
+{
+  "generatedFiles": [
+    {
+      "sourcePath": "MSSD/Codex Reader’s Primer The Alchemy of Consumption & 3a51a69c002980699f60cb449d0e9f2a.md",
+      "outputPath": "mssd/codex-reader-s-primer-the-alchemy-of-consumption.md",
+      "title": "Codex Reader’s Primer The Alchemy of Consumption &",
+      "slug": "codex-reader-s-primer-the-alchemy-of-consumption"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing/Lect#1 Introduction/Exercises in O0 2c61a69c002980b68f4bcae559996000.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/exercises-in-o0.md",
+      "title": "Exercises in O0",
+      "slug": "exercises-in-o0"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing/Lect#1 Introduction/First Sheet 2c51a69c002980a6acf4d3284acfcbd4.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/first-sheet.md",
+      "title": "First Sheet",
+      "slug": "first-sheet"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing/Lect#1 Introduction 2941a69c002980878b07e2d11f9f2574.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction.md",
+      "title": "Lect#1 Introduction",
+      "slug": "lect-1-introduction"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing/Lect#2 Multithreaded Programming/Multiple Threads Sheet 2cb1a69c00298066af0dda11f6f610aa.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/multiple-threads-sheet.md",
+      "title": "Multiple Threads Sheet",
+      "slug": "multiple-threads-sheet"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing/Lect#2 Multithreaded Programming 29b1a69c002980918329feaf1bb6f903.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming.md",
+      "title": "Lect#2 Multithreaded Programming",
+      "slug": "lect-2-multithreaded-programming"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing/Lect#3 I O, Collections and Other Topics 2a21a69c00298067aa04fb0e1bc74132.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics.md",
+      "title": "Lect#3 I O, Collections and Other Topics",
+      "slug": "lect-3-i-o-collections-and-other-topics"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing/Lect#4 Networking 2a91a69c002980b68a4ffaf4b9abc9c7.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking.md",
+      "title": "Lect#4 Networking",
+      "slug": "lect-4-networking"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing/Lect#6 GUI/Assignment 2c61a69c00298027a77ffd52a38b579e.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-gui/assignment.md",
+      "title": "Assignment",
+      "slug": "assignment"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing/Lect#6 GUI/Second Sheet 2c51a69c002980bfb43afb75957ee5a8.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-gui/second-sheet.md",
+      "title": "Second Sheet",
+      "slug": "second-sheet"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing/Lect#6 GUI 2c51a69c002980169b6fc460859ec22e.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-gui.md",
+      "title": "Lect#6 GUI",
+      "slug": "lect-6-gui"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing/Lect#6 Remote Method Invocation 2c51a69c002980d69bebcc38193e2a71.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-remote-method-invocation.md",
+      "title": "Lect#6 Remote Method Invocation",
+      "slug": "lect-6-remote-method-invocation"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing/Lect#7 Images 2da1a69c002980da9da9ef4d97796e49.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-7-images.md",
+      "title": "Lect#7 Images",
+      "slug": "lect-7-images"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing/Lect#8 Submitted Assignments 2e11a69c0029803489b2c0dc16042f43.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-8-submitted-assignments.md",
+      "title": "Lect#8 Submitted Assignments",
+      "slug": "lect-8-submitted-assignments"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing/Mid-exam 2da1a69c002980ec86c8d0dca18d8dd9.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing/mid-exam.md",
+      "title": "Mid-exam",
+      "slug": "mid-exam"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing/Random Notes 2cb1a69c002980d6b24ace86be9aac8c.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing/random-notes.md",
+      "title": "Random Notes",
+      "slug": "random-notes"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Advanced programing 2941a69c0029801cab89c3e51f0b08bd.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/advanced-programing.md",
+      "title": "Advanced programing",
+      "slug": "advanced-programing"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning/LEC#1 Introduction 2911a69c00298055bd92d1686258ba57.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/machine-learning/lec-1-introduction.md",
+      "title": "LEC#1 Introduction",
+      "slug": "lec-1-introduction"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning/Lec#2 Linear Regression/Recall Some Maths 2cf1a69c0029806ea6d8f82e36304175.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/machine-learning/lec-2-linear-regression/recall-some-maths.md",
+      "title": "Recall Some Maths",
+      "slug": "recall-some-maths"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning/Lec#2 Linear Regression 2981a69c002980059f6ae9a8b28a4fea.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/machine-learning/lec-2-linear-regression.md",
+      "title": "Lec#2 Linear Regression",
+      "slug": "lec-2-linear-regression"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning/Lect#10 Overfitting 2f31a69c00298084bad7fe2ccd1d04f9.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-10-overfitting.md",
+      "title": "Lect#10 Overfitting",
+      "slug": "lect-10-overfitting"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning/Lect#3 Logistic Regression/Recall Some Maths 2d01a69c002980579fa5e01a116bea76.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-3-logistic-regression/recall-some-maths.md",
+      "title": "Recall Some Maths",
+      "slug": "recall-some-maths"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning/Lect#3 Logistic Regression 29f1a69c002980878f7dc3a857813a90.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-3-logistic-regression.md",
+      "title": "Lect#3 Logistic Regression",
+      "slug": "lect-3-logistic-regression"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning/Lect#4 Decision Tree 2b41a69c002980e5a339d4cca387a876.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-4-decision-tree.md",
+      "title": "Lect#4 Decision Tree",
+      "slug": "lect-4-decision-tree"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning/Lect#5 SVMs/Recall Some Maths 2d41a69c002980b091ecec906b58ac6f.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-5-svms/recall-some-maths.md",
+      "title": "Recall Some Maths",
+      "slug": "recall-some-maths"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning/Lect#5 SVMs 2b41a69c002980479dc2e7ab85b878e7.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-5-svms.md",
+      "title": "Lect#5 SVMs",
+      "slug": "lect-5-svms"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning/Lect#6 K Nearest Neighbors 2cf1a69c002980f19971fe35d274c34b.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-6-k-nearest-neighbors.md",
+      "title": "Lect#6 K Nearest Neighbors",
+      "slug": "lect-6-k-nearest-neighbors"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning/Lect#7 Naive Bayesian 2cf1a69c002980f8a808f3c6c612d6d5.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-7-naive-bayesian.md",
+      "title": "Lect#7 Naive Bayesian",
+      "slug": "lect-7-naive-bayesian"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning/Lect#8 Neural Networks 2d81a69c002980d6af09fff2bb81bcfc.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-8-neural-networks.md",
+      "title": "Lect#8 Neural Networks",
+      "slug": "lect-8-neural-networks"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning/Lect#9 Evaluation Metrics in Machine Learning 2ec1a69c002980de8740db50d321a60f.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-9-evaluation-metrics-in-machine-learning.md",
+      "title": "Lect#9 Evaluation Metrics in Machine Learning",
+      "slug": "lect-9-evaluation-metrics-in-machine-learning"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning/Mid-Exam 2d71a69c002980efb703e5b323b79f84.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/machine-learning/mid-exam.md",
+      "title": "Mid-Exam",
+      "slug": "mid-exam"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning 2911a69c0029801f977cc3a9436e126f.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/machine-learning.md",
+      "title": "Machine Learning",
+      "slug": "machine-learning"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Software Engineering Project Management/Chapter#0 Introduction 2ae1a69c00298037bfe7f70101c4acb2.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-0-introduction.md",
+      "title": "Chapter#0 Introduction",
+      "slug": "chapter-0-introduction"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Software Engineering Project Management/Chapter#1 Conceptualizing and Initializing the IT  2e41a69c0029803e8df9ef0d64b34c8b.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-1-conceptualizing-and-initializing-the-it.md",
+      "title": "Chapter#1 Conceptualizing and Initializing the IT",
+      "slug": "chapter-1-conceptualizing-and-initializing-the-it"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Software Engineering Project Management/Chapter#10 IT Project Quality Management ISO JEC25 2ed1a69c002980e1ac9adfced4e32297.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-10-it-project-quality-management-iso-jec25.md",
+      "title": "Chapter#10 IT Project Quality Management ISO JEC25",
+      "slug": "chapter-10-it-project-quality-management-iso-jec25"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Software Engineering Project Management/Chapter#11 Monitoring and Control 2ed1a69c0029809ca3e2d917cd028bb8.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-11-monitoring-and-control.md",
+      "title": "Chapter#11 Monitoring and Control",
+      "slug": "chapter-11-monitoring-and-control"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Software Engineering Project Management/Chapter#12 Project Management Tools 2f41a69c002980918c6dc65af2b2864a.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-12-project-management-tools.md",
+      "title": "Chapter#12 Project Management Tools",
+      "slug": "chapter-12-project-management-tools"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Software Engineering Project Management/Chapter#2 The Project Infrastructure 2e41a69c002980208b8fc107a6ad0301.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-2-the-project-infrastructure.md",
+      "title": "Chapter#2 The Project Infrastructure",
+      "slug": "chapter-2-the-project-infrastructure"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Software Engineering Project Management/Chapter#3 The Work Breakdown Structure and Project 2e41a69c0029801289efdc727d172ab5.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-3-the-work-breakdown-structure-and-project.md",
+      "title": "Chapter#3 The Work Breakdown Structure and Project",
+      "slug": "chapter-3-the-work-breakdown-structure-and-project"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Software Engineering Project Management/Chapter#4 Leadership and Ethics 2e41a69c00298087864de2fea478a3d6.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-4-leadership-and-ethics.md",
+      "title": "Chapter#4 Leadership and Ethics",
+      "slug": "chapter-4-leadership-and-ethics"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Software Engineering Project Management/Chapter#5 Risk Management 2e41a69c002980e893caf272bb165c62.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-5-risk-management.md",
+      "title": "Chapter#5 Risk Management",
+      "slug": "chapter-5-risk-management"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Software Engineering Project Management/Chapter#6 IT Project Quality Management 2e41a69c002980fa84add746e8c18cf1.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-6-it-project-quality-management.md",
+      "title": "Chapter#6 IT Project Quality Management",
+      "slug": "chapter-6-it-project-quality-management"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Software Engineering Project Management/Chapter#7 Managing Organizational Change, Resistan 2e41a69c0029801fb7c8f9d7cb6fd461.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-7-managing-organizational-change-resistan.md",
+      "title": "Chapter#7 Managing Organizational Change, Resistan",
+      "slug": "chapter-7-managing-organizational-change-resistan"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Software Engineering Project Management/Chapter#8 Project Procurement Management and Outso 2d31a69c002980c4a6a9dfb9d1107485.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-8-project-procurement-management-and-outso.md",
+      "title": "Chapter#8 Project Procurement Management and Outso",
+      "slug": "chapter-8-project-procurement-management-and-outso"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Software Engineering Project Management/Chapter#9 Agile and Scaled Agile 2ed1a69c002980228ab3e1e9cbccb562.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-9-agile-and-scaled-agile.md",
+      "title": "Chapter#9 Agile and Scaled Agile",
+      "slug": "chapter-9-agile-and-scaled-agile"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Software Engineering Project Management 2ae1a69c0029804dad80fb3aee0188ea.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management.md",
+      "title": "Software Engineering Project Management",
+      "slug": "software-engineering-project-management"
+    },
+    {
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft 34d1a69c00298087addede827afd9afa.md",
+      "outputPath": "mssd/volume-i-the-foundation-of-the-craft.md",
+      "title": "Volume I The Foundation of the Craft",
+      "slug": "volume-i-the-foundation-of-the-craft"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Database/Lect#0 Introduction 34d1a69c002980fe860dce089452211c.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-database/lect-0-introduction.md",
+      "title": "Lect#0 Introduction",
+      "slug": "lect-0-introduction"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Database/Lect#1 3591a69c002980cf8e24f9abe17557f1.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-database/lect-1.md",
+      "title": "Lect#1",
+      "slug": "lect-1"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Database 34d1a69c00298085a747e8718635a25c.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-database.md",
+      "title": "Advanced Database",
+      "slug": "advanced-database"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Software Architecture/Lect#0 introduction/Case Study E-Commerce System Evolution 3961a69c0029803d851dd88b5ef1067a.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-0-introduction/case-study-e-commerce-system-evolution.md",
+      "title": "Case Study E-Commerce System Evolution",
+      "slug": "case-study-e-commerce-system-evolution"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Software Architecture/Lect#0 introduction 3441a69c002980b7bbb3cc89c432763e.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-0-introduction.md",
+      "title": "Lect#0 introduction",
+      "slug": "lect-0-introduction"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Software Architecture/Lect#1 Architectural Design Process 3601a69c00298001a2dac8dde2c4efd3.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-1-architectural-design-process.md",
+      "title": "Lect#1 Architectural Design Process",
+      "slug": "lect-1-architectural-design-process"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Software Architecture/Lect#2 Architecture Views and Documentation 3971a69c0029807ca166d3ebe51f0af6.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-2-architecture-views-and-documentation.md",
+      "title": "Lect#2 Architecture Views and Documentation",
+      "slug": "lect-2-architecture-views-and-documentation"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Software Architecture/Lect#3 Software Architecture Patterns and Styles 3971a69c002980c18880d7bec27921f3.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-3-software-architecture-patterns-and-styles.md",
+      "title": "Lect#3 Software Architecture Patterns and Styles",
+      "slug": "lect-3-software-architecture-patterns-and-styles"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Software Architecture/Lect#4 Layered Architecture 3971a69c00298043b40df52b1b9ab81a.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-4-layered-architecture.md",
+      "title": "Lect#4 Layered Architecture",
+      "slug": "lect-4-layered-architecture"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Software Architecture/Lect#5 Event-Driven Architecture/Event-Driven Architecture A Deep Exploration of Mo 3971a69c002980af976bed21d04dcf56.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-5-event-driven-architecture/event-driven-architecture-a-deep-exploration-of-mo.md",
+      "title": "Event-Driven Architecture A Deep Exploration of Mo",
+      "slug": "event-driven-architecture-a-deep-exploration-of-mo"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Software Architecture/Lect#5 Event-Driven Architecture 3971a69c002980128f08c31c49d902c5.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-5-event-driven-architecture.md",
+      "title": "Lect#5 Event-Driven Architecture",
+      "slug": "lect-5-event-driven-architecture"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Software Architecture/Lect#6 Service-Oriented Architecture 3a21a69c0029803896e5f844717a3dc2.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-6-service-oriented-architecture.md",
+      "title": "Lect#6 Service-Oriented Architecture",
+      "slug": "lect-6-service-oriented-architecture"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Software Architecture/Lect#7 Microservice Architecture 3a21a69c0029809ca6ced27f76a80e30.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-7-microservice-architecture.md",
+      "title": "Lect#7 Microservice Architecture",
+      "slug": "lect-7-microservice-architecture"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Software Architecture/Lect#8 Quality Attributes in Software Architecture 3a21a69c0029808db36ef6e369933d55.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-8-quality-attributes-in-software-architecture.md",
+      "title": "Lect#8 Quality Attributes in Software Architecture",
+      "slug": "lect-8-quality-attributes-in-software-architecture"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Software Architecture/Lect#9 Architecture Evaluation Methods 3a21a69c002980b8a677ddfe65e3752b.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-9-architecture-evaluation-methods.md",
+      "title": "Lect#9 Architecture Evaluation Methods",
+      "slug": "lect-9-architecture-evaluation-methods"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Advanced Software Architecture 3441a69c0029807f8c93d4548957d353.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture.md",
+      "title": "Advanced Software Architecture",
+      "slug": "advanced-software-architecture"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Computer Graphics/Blender User README 3861a69c0029806c986bfec5293be4f0.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/blender-user-readme.md",
+      "title": "Blender User README",
+      "slug": "blender-user-readme"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Computer Graphics/Lect #1 Foundational Pipeline Prototyping & Hierar 3441a69c002980319e9fe4fc6418a5b6.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-1-foundational-pipeline-prototyping-hierar.md",
+      "title": "Lect #1 Foundational Pipeline Prototyping & Hierar",
+      "slug": "lect-1-foundational-pipeline-prototyping-hierar"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Computer Graphics/Lect#0 Computer Graphics Course Introduction & Ove 3391a69c002980af8b64c0f1e1ca5994.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-0-computer-graphics-course-introduction-ove.md",
+      "title": "Lect#0 Computer Graphics Course Introduction & Ove",
+      "slug": "lect-0-computer-graphics-course-introduction-ove"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Computer Graphics/Lect#2 Essential Mathematics and the Geometry of 2 3471a69c00298047aaa4e9ad16274ce1.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-2-essential-mathematics-and-the-geometry-of-2.md",
+      "title": "Lect#2 Essential Mathematics and the Geometry of 2",
+      "slug": "lect-2-essential-mathematics-and-the-geometry-of-2"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Computer Graphics/Lect#3 Camera Specifications and Transformations 3761a69c002980f48918d1a1a7508891.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-3-camera-specifications-and-transformations.md",
+      "title": "Lect#3 Camera Specifications and Transformations",
+      "slug": "lect-3-camera-specifications-and-transformations"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Computer Graphics/Lect#4 Ray Casting and Rasterization & Implicit Re 3591a69c00298083b87fc4de7559ab60.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-4-ray-casting-and-rasterization-implicit-re.md",
+      "title": "Lect#4 Ray Casting and Rasterization & Implicit Re",
+      "slug": "lect-4-ray-casting-and-rasterization-implicit-re"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Computer Graphics/Lect#5 An Ancient Renderer Made Easy 39e1a69c00298027b90fe66c7904e283.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-5-an-ancient-renderer-made-easy.md",
+      "title": "Lect#5 An Ancient Renderer Made Easy",
+      "slug": "lect-5-an-ancient-renderer-made-easy"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Computer Graphics/Lect#6 Images and Signal Processing 3761a69c0029808eaeb4f2dc92bb58dc.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-6-images-and-signal-processing.md",
+      "title": "Lect#6 Images and Signal Processing",
+      "slug": "lect-6-images-and-signal-processing"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Computer Graphics/Midterm and Final Exams 3a01a69c00298074add9cc7def8e624e.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/midterm-and-final-exams.md",
+      "title": "Midterm and Final Exams",
+      "slug": "midterm-and-final-exams"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Computer Graphics/lect#7 Survey of Real-Time 3D Graphics Platforms 3761a69c002980f9bbb2fd600244a762.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-7-survey-of-real-time-3d-graphics-platforms.md",
+      "title": "lect#7 Survey of Real-Time 3D Graphics Platforms",
+      "slug": "lect-7-survey-of-real-time-3d-graphics-platforms"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden/Computer Graphics 3391a69c0029808fb019f4f6a6136638.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics.md",
+      "title": "Computer Graphics",
+      "slug": "computer-graphics"
+    },
+    {
+      "sourcePath": "MSSD/Volume II The Art of the Visible and the Hidden 34d1a69c002980d9907de47ea272e5b8.md",
+      "outputPath": "mssd/volume-ii-the-art-of-the-visible-and-the-hidden.md",
+      "title": "Volume II The Art of the Visible and the Hidden",
+      "slug": "volume-ii-the-art-of-the-visible-and-the-hidden"
+    },
+    {
+      "sourcePath": "MSSD/Volume III The Script of Wisdom and Intelligence/Academic Writing 34d1a69c00298000a242e0dc987e4e1a.md",
+      "outputPath": "mssd/volume-iii-the-script-of-wisdom-and-intelligence/academic-writing.md",
+      "title": "Academic Writing",
+      "slug": "academic-writing"
+    },
+    {
+      "sourcePath": "MSSD/Volume III The Script of Wisdom and Intelligence/Artificial Intelligence 34d1a69c002980e7a7c4e23612b3524d.md",
+      "outputPath": "mssd/volume-iii-the-script-of-wisdom-and-intelligence/artificial-intelligence.md",
+      "title": "Artificial Intelligence",
+      "slug": "artificial-intelligence"
+    },
+    {
+      "sourcePath": "MSSD/Volume III The Script of Wisdom and Intelligence 34d1a69c0029805abe81f9363ee0a418.md",
+      "outputPath": "mssd/volume-iii-the-script-of-wisdom-and-intelligence.md",
+      "title": "Volume III The Script of Wisdom and Intelligence",
+      "slug": "volume-iii-the-script-of-wisdom-and-intelligence"
+    },
+    {
+      "sourcePath": "MSSD/Volume IV The Magnum Opus 34d1a69c002980e99ff6d2fd8ab0dcf1.md",
+      "outputPath": "mssd/volume-iv-the-magnum-opus.md",
+      "title": "Volume IV The Magnum Opus",
+      "slug": "volume-iv-the-magnum-opus"
+    },
+    {
+      "sourcePath": "MSSD 34d1a69c002980b98f38dec64b322825.md",
+      "outputPath": "mssd.md",
+      "title": "MSSD",
+      "slug": "mssd"
+    }
+  ],
+  "copiedAssets": [
+    "content/mssd/codex-reader-s-primer-the-alchemy-of-consumption/image.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/Screenshot_2025-12-10_at_6.10.57_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/Screenshot_2025-12-10_at_6.48.08_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/Screenshot_2025-12-10_at_7.31.01_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/Screenshot_2025-12-10_at_7.32.53_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/Screenshot_2025-12-10_at_7.51.24_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/Screenshot_2025-12-10_at_8.20.21_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/Screenshot_2025-12-10_at_8.21.05_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_10.08.28_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_10.32.27_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_11.07.49_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_11.09.28_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_11.52.53_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_12.00.27_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_12.32.53_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_7.33.46_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_7.52.06_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-16_at_1.28.01_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/image 1.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/image.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/multiple-threads-sheet/Screenshot_2025-12-16_at_1.52.20_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/multiple-threads-sheet/Screenshot_2025-12-16_at_1.55.49_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/multiple-threads-sheet/Screenshot_2025-12-16_at_2.01.59_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/multiple-threads-sheet/Screenshot_2025-12-16_at_2.27.24_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_3.25.37_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_3.28.48_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_4.29.00_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_4.29.54_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_4.30.50_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_4.54.42_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_4.59.34_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_5.20.22_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_5.20.46_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_5.27.13_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2026-01-17_at_6.31.58_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2026-01-17_at_6.32.58_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2026-01-17_at_6.33.27_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2026-01-17_at_6.38.12_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2026-01-17_at_7.37.48_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2026-01-17_at_7.38.23_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_10.02.00_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_10.02.44_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_10.25.34_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_10.28.31_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.23.14_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.23.36_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.24.35_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.37.55_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.39.38_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.40.01_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.44.50_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.45.25_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/Screenshot_2025-12-16_at_9.46.29_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/image 1.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/image.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-4-networking/telegram-cloud-photo-size-4-5956270211444968473-y.jpg",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-gui/Screenshot_2025-12-10_at_10.25.30_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-gui/Screenshot_2025-12-10_at_10.31.01_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-gui/Screenshot_2025-12-10_at_10.32.44_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-gui/assignment/image 1.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-gui/assignment/image 2.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-gui/assignment/image 3.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-gui/assignment/image 4.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-gui/assignment/image 5.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-gui/assignment/image 6.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-gui/assignment/image.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-remote-method-invocation/Screenshot_2025-12-17_at_1.46.13_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-remote-method-invocation/Screenshot_2025-12-17_at_10.10.06_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-remote-method-invocation/Screenshot_2026-01-21_at_11.02.02_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-6-remote-method-invocation/Screenshot_2026-01-21_at_11.02.27_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-7-images/Screenshot_2026-01-18_at_4.19.41_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-7-images/Screenshot_2026-01-18_at_4.20.51_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lec-1-introduction/image 1.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lec-1-introduction/image.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lec-2-linear-regression/Screenshot_2025-12-20_at_1.04.39_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lec-2-linear-regression/Screenshot_2025-12-20_at_12.37.22_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lec-2-linear-regression/Screenshot_2025-12-20_at_12.41.27_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lec-2-linear-regression/Screenshot_2025-12-20_at_7.27.10_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-10-overfitting/Screenshot_2026-01-25_at_2.43.16_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-10-overfitting/Screenshot_2026-01-25_at_3.26.00_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-3-logistic-regression/5acbf5fc-8338-405d-bf1f-816e309df0d6.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-3-logistic-regression/Screenshot_2025-12-21_at_12.12.46_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-3-logistic-regression/Screenshot_2025-12-21_at_12.44.04_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-3-logistic-regression/Screenshot_2025-12-21_at_5.05.31_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-3-logistic-regression/recall-some-maths/image.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-4-decision-tree/Screenshot_2025-12-21_at_9.46.21_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-4-decision-tree/d1a7bd0e-adbb-4d69-90b9-b5b19a62a443.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-4-decision-tree/image 1.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-4-decision-tree/image.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-5-svms/Screenshot_2025-12-25_at_1.52.33_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-5-svms/Screenshot_2025-12-25_at_11.28.19_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-5-svms/Screenshot_2025-12-25_at_11.29.03_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-5-svms/Screenshot_2025-12-25_at_11.30.34_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-5-svms/Screenshot_2025-12-25_at_11.35.32_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-5-svms/Screenshot_2025-12-25_at_2.33.16_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-5-svms/Screenshot_2025-12-25_at_2.37.57_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-5-svms/Screenshot_2025-12-25_at_3.12.01_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-5-svms/Screenshot_2025-12-25_at_9.50.18_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-5-svms/bf6af709-8f9b-48a6-9014-ae98cce60615.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-5-svms/image.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-5-svms/recall-some-maths/Screenshot_2025-12-25_at_1.19.31_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-5-svms/recall-some-maths/aeebff42-0739-4b46-a004-6930cded7069.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-6-k-nearest-neighbors/25f3c65c-f6c1-450d-890c-76e14bb65928.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-6-k-nearest-neighbors/Screenshot_2025-12-27_at_5.28.15_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-6-k-nearest-neighbors/Screenshot_2025-12-27_at_5.34.36_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-6-k-nearest-neighbors/Screenshot_2025-12-27_at_5.37.21_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-7-naive-bayesian/Screenshot_2025-12-27_at_8.37.22_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-8-neural-networks/Screenshot_2025-12-29_at_6.00.00_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-8-neural-networks/Screenshot_2025-12-29_at_6.01.38_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-8-neural-networks/Screenshot_2025-12-29_at_6.03.25_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-8-neural-networks/Screenshot_2026-02-03_at_6.30.58_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-8-neural-networks/Screenshot_2026-02-03_at_6.31.20_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-8-neural-networks/Screenshot_2026-02-03_at_6.31.43_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-8-neural-networks/Screenshot_2026-02-03_at_6.33.40_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-8-neural-networks/Screenshot_2026-02-03_at_6.34.32_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-8-neural-networks/Screenshot_2026-02-03_at_6.35.22_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-8-neural-networks/Screenshot_2026-02-03_at_6.36.07_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/lect-9-evaluation-metrics-in-machine-learning/Screenshot_2026-01-18_at_3.24.19_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/mid-exam/telegram-cloud-photo-size-4-5927224657587146034-y.jpg",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/mid-exam/telegram-cloud-photo-size-4-5927224657587146035-y.jpg",
+    "content/mssd/volume-i-the-foundation-of-the-craft/machine-learning/mid-exam/telegram-cloud-photo-size-4-5927224657587146036-y.jpg",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-0-introduction/1a1441d4-3385-4c4f-8668-1177b445638b.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-1-conceptualizing-and-initializing-the-it/8f8102e2-1139-4892-8a32-62649b6b9d4f.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-1-conceptualizing-and-initializing-the-it/Screenshot_2026-01-10_at_8.56.55_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-1-conceptualizing-and-initializing-the-it/Screenshot_2026-01-10_at_9.01.36_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-1-conceptualizing-and-initializing-the-it/Screenshot_2026-01-10_at_9.03.14_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-1-conceptualizing-and-initializing-the-it/Screenshot_2026-01-10_at_9.39.26_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-1-conceptualizing-and-initializing-the-it/Screenshot_2026-01-10_at_9.39.51_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-1-conceptualizing-and-initializing-the-it/Screenshot_2026-01-10_at_9.49.12_PM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-11-monitoring-and-control/468bac98-3998-49e2-a9d5-094fd4d68e9d.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-11-monitoring-and-control/Screenshot_2026-02-16_at_10.01.42_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-11-monitoring-and-control/d20cc5b2-9a3c-4727-9ad7-7d6baedaa8e6.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-2-the-project-infrastructure/image 1.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-2-the-project-infrastructure/image 2.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-2-the-project-infrastructure/image 3.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-2-the-project-infrastructure/image 4.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-2-the-project-infrastructure/image 5.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-2-the-project-infrastructure/image 6.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-2-the-project-infrastructure/image 7.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-2-the-project-infrastructure/image 8.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-2-the-project-infrastructure/image 9.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-2-the-project-infrastructure/image.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-3-the-work-breakdown-structure-and-project/image 1.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-3-the-work-breakdown-structure-and-project/image 2.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-3-the-work-breakdown-structure-and-project/image.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-4-leadership-and-ethics/image.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-5-risk-management/image 1.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-5-risk-management/image.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-6-it-project-quality-management/1b8c2e0f-9794-49c3-8718-ea1ce60778bc.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-6-it-project-quality-management/85fb52c0-411c-49da-a5c1-caadf5837f0d.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-6-it-project-quality-management/Screenshot_2026-01-12_at_10.02.29_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-6-it-project-quality-management/Screenshot_2026-01-12_at_10.06.10_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-6-it-project-quality-management/Screenshot_2026-01-12_at_10.10.40_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-6-it-project-quality-management/Screenshot_2026-01-12_at_10.11.08_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-6-it-project-quality-management/Screenshot_2026-01-12_at_9.22.47_AM.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-6-it-project-quality-management/cebbfeb5-7ef9-4540-8dce-9c440afcb1d4.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-8-project-procurement-management-and-outso/d5975a08-3440-4de3-911e-404bf0bfaff6.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-9-agile-and-scaled-agile/Agile.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-9-agile-and-scaled-agile/test.png",
+    "content/mssd/volume-i-the-foundation-of-the-craft/software-engineering-project-management/chapter-9-agile-and-scaled-agile/test2.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-0-introduction/Screenshot_2026-07-07_at_11.25.33_AM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-0-introduction/Screenshot_2026-07-07_at_11.31.31_AM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-0-introduction/Screenshot_2026-07-07_at_11.31.59_AM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-0-introduction/Screenshot_2026-07-07_at_12.00.11_PM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-0-introduction/image.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-0-introduction/case-study-e-commerce-system-evolution/60f89a8f-0f08-47f1-a43a-64fce3ef2251.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-1-architectural-design-process/Screenshot_2026-07-07_at_1.24.28_PM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-2-architecture-views-and-documentation/image 1.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-2-architecture-views-and-documentation/image 2.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-2-architecture-views-and-documentation/image.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-3-software-architecture-patterns-and-styles/10faa1b4-64ca-4cc6-9363-58f70089bdc6.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-3-software-architecture-patterns-and-styles/image 1.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-3-software-architecture-patterns-and-styles/image 2.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-3-software-architecture-patterns-and-styles/image 3.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-3-software-architecture-patterns-and-styles/image 4.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-3-software-architecture-patterns-and-styles/image 5.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-3-software-architecture-patterns-and-styles/image 6.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-3-software-architecture-patterns-and-styles/image.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-4-layered-architecture/c6bcaae2-d74e-4dad-a5be-edb57a545c45.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-5-event-driven-architecture/image.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-6-service-oriented-architecture/Screenshot_2026-07-19_at_10.54.03_AM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-6-service-oriented-architecture/image 1.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-6-service-oriented-architecture/image.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-7-microservice-architecture/image.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-9-architecture-evaluation-methods/Screenshot_2026-07-21_at_11.46.46_AM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/advanced-software-architecture/lect-9-architecture-evaluation-methods/image.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-1-foundational-pipeline-prototyping-hierar/Screenshot_2026-06-05_at_10.14.56_PM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-1-foundational-pipeline-prototyping-hierar/Screenshot_2026-06-05_at_11.20.47_PM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-1-foundational-pipeline-prototyping-hierar/Screenshot_2026-06-05_at_9.44.11_PM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-0-computer-graphics-course-introduction-ove/4ce2dab1-c19f-4e38-8d56-441238366a7c.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-0-computer-graphics-course-introduction-ove/Screenshot_2026-06-05_at_7.15.26_PM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-0-computer-graphics-course-introduction-ove/Screenshot_2026-06-05_at_8.21.40_PM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-0-computer-graphics-course-introduction-ove/Screenshot_2026-06-05_at_8.26.24_PM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-0-computer-graphics-course-introduction-ove/licensed-image.jpeg",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-2-essential-mathematics-and-the-geometry-of-2/Screenshot_2026-06-06_at_6.42.40_PM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-2-essential-mathematics-and-the-geometry-of-2/Screenshot_2026-06-06_at_7.34.29_PM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-3-camera-specifications-and-transformations/Screenshot_2026-07-15_at_3.47.50_PM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-3-camera-specifications-and-transformations/Screenshot_2026-07-15_at_3.48.10_PM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-3-camera-specifications-and-transformations/Screenshot_2026-07-15_at_4.08.15_PM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-3-camera-specifications-and-transformations/Screenshot_2026-07-15_at_4.08.58_PM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-4-ray-casting-and-rasterization-implicit-re/Screenshot_2026-07-15_at_3.28.46_PM.png",
+    "content/mssd/volume-ii-the-art-of-the-visible-and-the-hidden/computer-graphics/lect-4-ray-casting-and-rasterization-implicit-re/image.png"
+  ],
+  "issues": [
+    {
+      "type": "broken-link",
+      "message": "Unresolvable internal link \"Lect#4%20Decision%20Tree/Decision_Tree_(1\"",
+      "sourcePath": "MSSD/Volume I The Foundation of the Craft/Machine Learning/Lect#4 Decision Tree 2b41a69c002980e5a339d4cca387a876.md"
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+<h1 id="lect3-io-collections-and-other-topics">Lect#3 I/O, Collections and Other Topics.</h1><h1 id="1-io">#1 I/O</h1><h2 id="io-basics">I/O Basics</h2><p>aside from <code>print( )</code> and <code>println( )</code>, none of the I/O methods have been used significantly. The reason is simple:</p><ul><li>most real applications of Java are not text-based, console programs. Rather, they are either graphically oriented programs that rely on one of Java’s graphical user interface (GUI) frameworks.</li><li>Java’s support for console I/O is limited and somewhat awkward to use—even in simple example programs. Text-based console I/O is just not that useful in real-world Java programming.</li><li>Java does provide strong, flexible support for I/O as it relates to files and networks.</li></ul><h2 id="streams">Streams</h2><p>A *<em>`</em>stream<em>`</em>* is an abstraction that either produces or consumes information.</p><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body">an <code>input</code> stream can abstract many different kinds of input: from a disk file, a keyboard, or a network socket.
+an <code>output</code> stream. may refer to the console, a disk file, or a network connection.</div></aside><p>Streams are a clean way to deal with input/output without having every part of your code understand the difference between a keyboard and a network.</p><p>Java implements streams within class hierarchies defined in the <a href="http://java.io/">`java.io`</a> package.</p><blockquote>NOTE: In addition to the stream-based I/O defined in <a href="http://java.io/">`java.io`</a>, Java also provides buffer- and channel-based I/O, which is defined in <code>java.nio</code> and its sub-packages.</blockquote><h2 id="byte-streams-and-character-streams">Byte Streams and Character Streams</h2><p>Java defines two types of streams:</p><ul><li>*<em>`</em>Byte streams<em>`</em>* provide a convenient means for handling input and output of bytes.</li><li>*<em>`</em>Character streams`*** provide a convenient means for handling input and output of characters.</li></ul><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body">The original version of Java (Java 1.0) did not include character streams and, thus, all
+I/O was byte-oriented. Character streams were added by Java 1.1, and certain byte oriented classes and methods were deprecated. Although old code that doesn’t use character streams is becoming increasingly rare</div></aside><p>An overview of both byte-oriented streams and character-oriented streams is presented in the following sections.</p><h3 id="the-byte-stream-classes">The Byte Stream Classes</h3><p>Byte streams are defined by using two class hierarchies. At the top are two abstract classes:</p><ul><li><code>InputStream</code> .</li><li><code>OutputStream</code> .</li></ul><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_3.25.37_PM.png" alt="Screenshot 2025-12-16 at 3.25.37 PM.png"></figure><p>The abstract classes InputStream and OutputStream define several key methods thatthe other stream classes implement. Two of the most important are:</p><ul><li><code>read( )</code> .</li><li><code>write( )</code> .</li></ul><h3 id="the-character-stream-classes">The Character Stream Classes</h3><p>Character streams are defined by using two class hierarchies. At the top are two abstract classes:</p><ul><li><code>Reader</code>.</li><li><code>Writer</code>.</li></ul><p>These abstract classes handle Unicode character streams.</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_3.28.48_PM.png" alt="Screenshot 2025-12-16 at 3.28.48 PM.png"></figure><p>The abstract classes Reader and Writer define several key methods that the other stream classes implement. Two of the most important methods are:</p><ul><li><code>read( )</code> .</li><li><code>write( )</code> .</li></ul><h3 id="the-predefined-streams">The Predefined Streams</h3><p>Java automatically includes the <strong>`java.lang`</strong> package in every program.</p><p>Inside this package is the <strong>`System`</strong> class, which gives information about the computer and program environment.</p><p>The <code>System</code> class provides <strong>three predefined streams</strong> that are used for input and output:</p><ul><li><strong>System</strong><ul><li>A class in java.lang</li><li>Manages system-level features</li><li>Contains predefined streams</li></ul></li><li><strong>System.in</strong><ul><li>Standard input stream</li><li>Default source: <strong>keyboard</strong></li><li>Type: <strong>InputStream</strong></li></ul></li><li><strong>System.out</strong><ul><li>Standard output stream</li><li>Default destination: <strong>console</strong></li><li>Type: <strong>PrintStream</strong></li></ul></li><li><strong>System.err</strong><ul><li>Standard error stream</li><li>Default destination: <strong>console</strong></li><li>Type: <strong>PrintStream</strong></li></ul></li><li><strong>InputStream</strong><ul><li>Byte-based input stream</li><li>Used by System.in</li></ul></li><li><strong>PrintStream</strong><ul><li>Byte-based output stream</li><li>Used by System.out and System.err</li></ul></li></ul><p>These streams are <strong>`public`, `static`, and `final`</strong>, so they can be used anywhere in a program without creating a System object.</p><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body">Although these streams are <strong>byte streams</strong>, they are often used to work with text, and Java allows converting them into <strong>character-based streams</strong> when needed.</div></aside><p>The following program uses read( ) to input and display the contents of a file that contains ASCII text. The name of the file is specified as a command-line argument.</p><h3 id="reading-and-writing-files">Reading and Writing Files</h3><p>Two of the most often-used stream classes are FileInputStream and FileOutputStream, which create byte streams linked to files. To open a file, you simply create an object of one of these classes, specifying the name of the file as an argument to the constructor. Although both classes support additional constructors, the following are the forms that we will be using:</p><pre><code class="language-java">FileInputStream(String fileName) throws FileNotFoundException
+FileOutputStream(String fileName) throws FileNotFoundException</code></pre><p>When you are done with a file, you must close it. This is done by calling the close( ) method, which is implemented by both FileInputStream and FileOutputStream. It is shown here:</p><pre><code class="language-java">void close( ) throws IOException</code></pre><p>Closing a file releases the system resources allocated to the file, allowing them to be used by another file. Failure to close a file can result in “memory leaks” because of unused resources remaining allocated.</p><p>To read from a file, you can use a version of read( ) that is defined within FileInputStream. The one that we will use is shown here:</p><pre><code class="language-java">int read( ) throws IOException</code></pre><p>Each time that it is called, it reads a single byte from the file and returns the byte as an integer value. <code>read( )</code> <code>returns</code> <code>–1</code> when the end of the file is encountered. It can throw an <code>IOException</code>.</p><p>The following program uses <code>read( )</code> to input and display the contents of a file that contains <code>ASCII</code> text.</p><p>The name of the file is specified as a command-line argument.</p><pre><code class="language-java">/* Display a text file.
+*  To use this program, specify the name
+*  of the file that you want to see.
+*  For example, to see a file called TEST.TXT,
+*  use the following command line.
+*  java ShowFile TEST.TXT
+*/
+
+import java.io.*;
+class ShowFile {
+	public static void main(String args[])
+	{
+		
+		int i;
+		FileInputStream fin;
+		
+		// First, confirm that a filename has been specified.
+		if(args.length != 1) {
+			System.out.println(&quot;Usage: ShowFile filename&quot;);
+			return;
+		}
+		
+		// Attempt to open the file.
+		try {
+			fin = new FileInputStream(args[0]);
+		} catch(FileNotFoundException e) {
+			System.out.println(&quot;Cannot Open File&quot;);
+			return;
+		}
+		
+		// At this point, the file is open and can be read.
+		// The following reads characters until EOF is encountered.
+		try {
+			do {
+				i = fin.read();
+				if(i != -1) System.out.print((char) i);
+			} while(i != -1);
+		} catch(IOException e) {
+			System.out.println(&quot;Error Reading File&quot;);
+		} finally {
+			// Close the file.
+			try {
+				fin.close();
+			} catch(IOException e) {
+				System.out.println(&quot;Error Closing File&quot;);
+			}
+		}
+	
+	}
+}</code></pre><p>To write to a file, you can use the <code>write( )</code> method defined by <code>FileOutputStream</code>. Its simplest form is shown here:</p><pre><code class="language-java">void write(int byteval) throws IOException</code></pre><p>This method writes the byte specified by <code>byteval</code> to the file. Although <code>byteval</code> is declared as an integer, only the low-order eight bits are written to the file. If an error occurs during writing, an <code>IOException</code> is thrown. The next example uses <code>write( )</code> to copy a file:</p><pre><code class="language-java">/* Copy a file.
+*  To use this program, specify the name
+*  of the source file and the destination file.
+*  For example, to copy a file called FIRST.TXT
+*  to a file called SECOND.TXT, use the following
+*  command line.
+*  java CopyFile FIRST.TXT SECOND.TXT
+*/
+
+import java.io.*;
+
+class CopyFile {
+	public static void main(String args[]) throws IOException
+	{
+	
+	int i;
+	FileInputStream fin = null;
+	FileOutputStream fout = null;
+	
+	// First, confirm that both files have been specified.
+	if(args.length != 2) {
+		System.out.println(&quot;Usage: CopyFile from to&quot;);
+		return;
+	}
+
+	// Copy a File.
+	try {
+		// Attempt to open the files.
+		fin = new FileInputStream(args[0]);
+		fout = new FileOutputStream(args[1]);
+		do {
+		i = fin.read();
+		if(i != -1) fout.write(i);
+		} while(i != -1);
+	} catch(IOException e) {
+		System.out.println(&quot;I/O Error: &quot; + e);
+	} finally {
+			try {
+				if(fin != null) fin.close();
+			} catch(IOException e2) {
+				System.out.println(&quot;Error Closing Input File&quot;);
+			}
+			try {
+				if(fout != null) fout.close();
+			} catch(IOException e2) {
+				System.out.println(&quot;Error Closing Output File&quot;);
+			}
+		}
+	}
+}</code></pre><h3 id="automatically-closing-a-file">Automatically Closing a File</h3><p>Automatic resource management is based on an expanded form of the try statement. Here is its general form:</p><pre><code class="language-java">try (resource-specification) {
+	// use the resource
+}</code></pre><p>Here, *<em>`</em>resource-specification<em>`</em>* is a statement that declares and initializes a resource, such as a file stream.</p><ul><li>It consists of a variable declaration in which the variable is initialized with a reference to the object being managed.</li><li>When the try block ends, the resource is automatically released.</li><li>In the case of a file, this means that the file is automatically closed.</li></ul><p>As a first example of automatically closing a file, here is a reworked version of the <code>ShowFile</code> program that uses it:</p><pre><code class="language-java">/* This version of the ShowFile program uses a try-with-resources
+*  statement to automatically close a file after it is no longer needed.
+*  Note: This code requires JDK 7 or later.
+*/
+import java.io.*;
+
+class ShowFile {
+	public static void main(String args[])
+	{
+		int i;
+		// First, confirm that a filename has been specified.
+		if(args.length != 1) {
+			System.out.println(&quot;Usage: ShowFile filename&quot;);
+			return;
+		}
+		
+		// The following code uses a try-with-resources statement to open
+		// a file and then automatically close it when the try block is left.
+		try(FileInputStream fin = new FileInputStream(args[0])) {
+			do {
+				i = fin.read();
+				if(i != -1) System.out.print((char) i);
+			} while(i != -1);
+		} catch(FileNotFoundException e) {
+			System.out.println(&quot;File Not Found.&quot;);
+		} catch(IOException e) {
+			System.out.println(&quot;An I/O Error Occurred&quot;);
+		}
+	}
+}</code></pre><p>he following program shows an example. It reworks the <code>CopyFile</code> program shown earlier so that it uses a single <code>try-with-resources</code> statement to manage both <code>fin</code> and <code>fout</code>.</p><pre><code class="language-java">/* A version of CopyFile that uses try-with-resources.
+*  It demonstrates two resources (in this case files) being
+*  managed by a single try statement.
+*/
+
+import java.io.*;
+
+class CopyFile {
+	public static void main(String args[]) throws IOException
+	{
+		int i;
+		
+		// First, confirm that both files have been specified.
+		if(args.length != 2) {
+			System.out.println(&quot;Usage: CopyFile from to&quot;);
+			return;
+		}
+		
+		// Open and manage two files via the try statement.
+		try (FileInputStream fin = new FileInputStream(args[0]);
+			FileOutputStream fout = new FileOutputStream(args[1]))
+		{
+			do {
+				i = fin.read();
+				if(i != -1) fout.write(i);
+			} while(i != -1);
+		} catch(IOException e) {
+			System.out.println(&quot;I/O Error: &quot; + e);
+		}
+	}
+}</code></pre><h2 id="serialization">Serialization</h2><p>*<em>`</em>Serialization<em>`</em>* is the process of writing the state of an object to a byte stream.</p><p>This is useful when you want to save the state of your program to a persistent storage area, such as a file.</p><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body"><code>*Serialization*</code> is also needed to implement <code>*Remote Method Invocation*</code> (RMI). RMI allows a Java object on one machine to invoke a method of a Java object on a different machine.</div></aside><h3 id="serializable">Serializable</h3><p>Only an object that implements the <code>*Serializable*</code> interface can be saved and restored by the serialization facilities. The <code>*Serializable*</code> interface defines no members. It is simply used to indicate that a class may be serialized. If a class is serializable, all of its subclasses are also serializable.</p><pre><code class="language-java">class SomeClass implements Serializable {}</code></pre><h3 id="objectoutputstream">ObjectOutputStream</h3><p>The ObjectOutputStream class extends the OutputStream class and implements the ObjectOutput interface. It is responsible for writing objects to a stream. One constructor of this class is shown here:</p><pre><code class="language-java">ObjectOutputStream(OutputStream outStream) throws IOException</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2026-01-17_at_6.31.58_PM.png" alt="Screenshot 2026-01-17 at 6.31.58 PM.png"></figure><h3 id="objectinputstream">ObjectInputStream</h3><p>The ObjectInputStream class extends the InputStream class and implements the ObjectInput interface. ObjectInputStream is responsible for reading objects from a stream. One constructor of this class is shown here:</p><pre><code class="language-java">ObjectInputStream(InputStream inStream) throws IOException</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2026-01-17_at_6.32.58_PM.png" alt="Screenshot 2026-01-17 at 6.32.58 PM.png"></figure><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2026-01-17_at_6.33.27_PM.png" alt="Screenshot 2026-01-17 at 6.33.27 PM.png"></figure><pre><code class="language-java">// A serialization demo.
+// This program uses try-with-resources. It requires JDK 7 or later.
+import java.io.*;
+public class SerializationDemo {
+	public static void main(String args[]) {
+		
+		// Object serialization
+		try ( ObjectOutputStream objOStrm =
+												new ObjectOutputStream(new FileOutputStream(&quot;serial&quot;)) )
+		{
+			MyClass object1 = new MyClass(&quot;Hello&quot;, -7, 2.7e10);
+			System.out.println(&quot;object1: &quot; + object1);
+			
+			objOStrm.writeObject(object1);
+		}
+		catch(IOException e) {
+				System.out.println(&quot;Exception during serialization: &quot; + e);
+		}
+		
+		// Object deserialization
+		try ( ObjectInputStream objIStrm =
+													new ObjectInputStream(new FileInputStream(&quot;serial&quot;)) )
+			MyClass object2 = (MyClass)objIStrm.readObject();
+			
+			System.out.println(&quot;object2: &quot; + object2);
+		}
+		catch(Exception e) {
+			System.out.println(&quot;Exception during deserialization: &quot; + e);
+		}
+	}
+}
+
+class MyClass implements Serializable {
+	
+	String s;
+	int i;
+	double d;
+	
+	public MyClass(String s, int i, double d) {
+		this.s = s;
+		this.i = i;
+		this.d = d;
+	}
+	
+	public String toString() {
+		return &quot;s=&quot; + s + &quot;; i=&quot; + i + &quot;; d=&quot; + d;
+	}
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2026-01-17_at_6.38.12_PM.png" alt="Screenshot 2026-01-17 at 6.38.12 PM.png"></figure><h1 id="2-the-collections-framework">#2 The Collections Framework</h1><h2 id="javautil"><code>java.util</code></h2><p>This important package contains a large assortment of classes and interfaces that support a broad range of functionality.</p><p><code>java.util</code> has classes that generate pseudorandom numbers, manage date and time, observe events, manipulate sets of bits, tokenize strings, and handle formatted data.</p><p>The <code>java.util</code> package also contains one of Java’s most powerful subsystems: the *<em>`</em>Collections Framework<em>`</em>*.</p><p>The *<em>`</em>Collections Framework<em>`</em>* is a sophisticated hierarchy of interfaces and classes that provide state-of-the-art technology for managing groups of objects.</p><p>Because <code>java.util</code> contains a wide array of functionality, it is quite large. Here is a list of its top-level classes:</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_4.29.00_PM.png" alt="Screenshot 2025-12-16 at 4.29.00 PM.png"></figure><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_4.29.54_PM.png" alt="Screenshot 2025-12-16 at 4.29.54 PM.png"></figure><p>The interfaces defined by java.util are shown next:</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_4.30.50_PM.png" alt="Screenshot 2025-12-16 at 4.30.50 PM.png"></figure><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body">*<em>Because the `java.util` package and the `</em>Collections Framework<em>` are quite large, I will introduce only two classes mentioned by Prof. Aljadid.</em>*</div></aside><h3 id="hashtable"><code>Hashtable</code></h3><p><code>Hashtable</code> was part of the original <code>java.util</code> and is a concrete implementation of a Dictionary. However, with the advent of collections, <code>Hashtable</code> was reengineered to also implement the Map interface.</p><p>Thus, <code>Hashtable</code> is integrated into the Collections Framework.</p><p>It is similar to <code>HashMap</code>, but is synchronized.</p><p>Like <code>HashMap</code>, <code>Hashtable</code> stores <code>key</code>/<code>value</code> pairs in a hash table.</p><p>However, neither <code>keys</code> nor <code>values</code> can be <code>null</code>.</p><p>When using a <code>Hashtable</code>, you specify an object that is used as a <code>key</code>, and the <code>value</code> that you want linked to that <code>key</code>.</p><p>The <code>key</code> is then hashed, and the resulting hash code is used as the index at which the <code>value</code> is stored within the table. <code>Hashtable</code> was made generic by JDK 5. It is declared like this:</p><pre><code class="language-java">class Hashtable&lt;K, V&gt;</code></pre><p>Here, <code>K</code> specifies the type of <code>keys</code>, and <code>V</code> specifies the type of <code>values</code>.</p><p>A hash table can only store objects that override the <code>hashCode( )</code> and <code>equals( )</code> methods defined by <code>Object</code>. The <code>hashCode( )</code> method computes and returns the hash code for the object, while <code>equals( )</code> compares two objects. Fortunately, many of Java&#39;s built-in classes already implement the <code>hashCode( )</code> method. For example, the most common type of <code>Hashtable</code> uses a <code>String</code> object as the key—<code>String</code> implements both <code>hashCode( )</code> and <code>equals( )</code>. The <code>Hashtable</code> constructors are shown here:</p><pre><code class="language-java">Hashtable( )
+Hashtable(int size)
+Hashtable(int size, float fillRatio)
+Hashtable(Map&lt;? extends K, ? extends V&gt; m)</code></pre><ol><li>default constructor.</li><li>hash table that has an initial <code>size</code> specified by <code>size</code>.</li><li>creates a hash table that has an initial <code>size</code> specified by <code>size</code> and a <code>fill ratio</code> specified by <code>fillRatio</code>. This ratio must be between <code>0.0</code> and <code>1.0</code>, and it determines how full the hash table can be before it is resized upward.</li><li>creates a hash table that is initialized with the elements in <code>m</code> .</li></ol><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body"><strong>The default value of the `fillRatio` is `0.75`. When the number of elements becomes greater than the hash table’s capacity multiplied by its fill ratio, the table is rehashed.</strong></div></aside><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_4.54.42_PM.png" alt="Screenshot 2025-12-16 at 4.54.42 PM.png"></figure><p>The following example reworks the bank account program, shown earlier, so that it uses a <code>Hashtable</code> to store the names of bank depositors and their current balances:</p><pre><code class="language-java">// Demonstrate a Hashtable.
+import java.util.*;
+
+class HTDemo {
+    public static void main(String args[]) {
+        Hashtable&lt;String, Double&gt; balance = new Hashtable&lt;String, Double&gt;();
+        Enumeration&lt;String&gt; names;
+        String str;
+        double bal;
+        
+        balance.put(&quot;John Doe&quot;, 3434.34);
+        balance.put(&quot;Tom Smith&quot;, 123.22);
+        balance.put(&quot;Jane Baker&quot;, 1378.00);
+        balance.put(&quot;Tod Hall&quot;, 99.22);
+        balance.put(&quot;Ralph Smith&quot;, -19.08);
+        
+        // Show all balances in hashtable.
+        names = balance.keys();
+        while(names.hasMoreElements()) {
+            str = names.nextElement();
+            System.out.println(str + &quot;: &quot; + balance.get(str));
+        }
+        
+        System.out.println();
+        
+        // Deposit 1,000 into John Doe&#39;s account.
+        bal = balance.get(&quot;John Doe&quot;);
+        balance.put(&quot;John Doe&quot;, bal + 1000);
+        System.out.println(&quot;John Doe&#39;s new balance: &quot; + balance.get(&quot;John Doe&quot;));
+    }
+}</code></pre><p>The output from this program is shown here:</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_4.59.34_PM.png" alt="Screenshot 2025-12-16 at 4.59.34 PM.png"></figure><p>One important point: like the map classes, <code>Hashtable</code> does not directly support iterators. The preceding program uses an enumeration to display the contents of <code>balance</code>. However, you can obtain set-views of the hash table, which allows the use of iterators. To do so, simply use one of the collection-view methods defined by <code>Map</code>, such as <code>entrySet( )</code> or <code>keySet( )</code>. For example, you can obtain a set-view of the keys and cycle through them using either an iterator or an enhanced for loop. Here is a reworked version of the program that shows this technique:</p><pre><code class="language-java">// Use iterators with a Hashtable.
+import java.util.*;
+
+class HTDemo2 {
+	public static void main(String args[]) {
+		Hashtable&lt;String, Double&gt; balance = new Hashtable&lt;String, Double&gt;();
+		String str;
+		double bal;
+		
+		balance.put(&quot;John Doe&quot;, 3434.34);
+		balance.put(&quot;Tom Smith&quot;, 123.22);
+		balance.put(&quot;Jane Baker&quot;, 1378.00);
+		balance.put(&quot;Tod Hall&quot;, 99.22);
+		balance.put(&quot;Ralph Smith&quot;, -19.08);
+		
+		// Show all balances in hashtable.
+		// First, get a set view of the keys.
+		Set&lt;String&gt; set = balance.keySet();
+		
+		// Get an iterator.
+		Iterator&lt;String&gt; itr = set.iterator();
+		while(itr.hasNext()) {
+			str = itr.next();
+			System.out.println(str + &quot;: &quot; + balance.get(str));
+		}
+		
+		System.out.println();
+		
+		// Deposit 1,000 into John Doe&#39;s account.
+		bal = balance.get(&quot;John Doe&quot;);
+		balance.put(&quot;John Doe&quot;, bal + 1000);
+		System.out.println(&quot;John Doe&#39;s new balance: &quot; + balance.get(&quot;John Doe&quot;));
+	}
+}</code></pre><h3 id="vector"><code>Vector</code></h3><p><code>Vector</code> implements a dynamic array. It is similar to <code>ArrayList</code>, but with two differences:</p><ul><li><code>Vector</code> is <code>synchronized</code> .</li><li>contains many legacy methods that duplicate the functionality of methods defined by the *<em>`</em>Collections Framework<em>`</em>*.</li></ul><p><code>Vector</code> was reengineered to extend <code>AbstractList</code> and to implement the <code>List</code> interface.</p><p>With the release of <code>JDK 5</code>, it was retrofitted for <code>generics</code> and reengineered to implement <code>iterable</code>.</p><p>This means that Vector is fully compatible with collections, and a <code>Vector</code> can have its contents iterated by the enhanced for <code>loop</code>.</p><p><code>Vector</code> is declared like this:</p><pre><code class="language-java">class Vector&lt;E&gt;</code></pre><p>Here, <code>E</code> specifies the type of element that will be stored.</p><p>Here are the <code>Vector</code> constructors:</p><pre><code class="language-java">Vector( )
+Vector(int size)
+Vector(int size, int incr)
+Vector(Collection&lt;? extends E&gt; c)</code></pre><ol><li>creates a default vector, which has an initial size of <code>10</code> .</li><li>creates a vector whose initial capacity is specified by <code>size</code>.</li><li>creates a vector whose initial capacity is specified by <code>size</code> and whose increment is specified by <code>incr</code> .</li><li>creates a vector that contains the elements of collection <code>c</code>.</li></ol><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body">All vectors start with an initial capacity. After this initial capacity is reached, the next
+time that you attempt to store an object in the vector, the vector automatically allocates
+space for that object plus extra room for additional objects. By allocating more than just
+the required memory, the vector reduces the number of allocations that must take place
+as the vector grows. This reduction is important, because allocations are costly in terms of time. The amount of extra space allocated during each reallocation is determined by the increment that you specify when you create the vector. If you don’t specify an increment, the vector’s size is doubled by each allocation cycle.</div></aside><p><code>Vector</code> defines these protected data members:</p><pre><code class="language-java">int capacityIncrement;
+int elementCount;
+Object[ ] elementData;</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_5.20.22_PM.png" alt="Screenshot 2025-12-16 at 5.20.22 PM.png"></figure><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_5.20.46_PM.png" alt="Screenshot 2025-12-16 at 5.20.46 PM.png"></figure><p>The following program uses a vector to store various types of numeric objects. It demonstrates several of the legacy methods defined by <code>Vector</code>. It also demonstrates the <code>Enumeration</code> interface.</p><pre><code class="language-java">// Demonstrate various Vector operations.
+import java.util.*;
+
+class VectorDemo {
+
+    public static void main(String[] args) {
+        // initial size is 3, increment is 2
+        Vector&lt;Integer&gt; v = new Vector&lt;Integer&gt;(3, 2);
+
+        System.out.println(&quot;Initial size: &quot; + v.size());
+        System.out.println(&quot;Initial capacity: &quot; + v.capacity());
+
+        // Adding elements
+        v.addElement(1);
+        v.addElement(2);
+        v.addElement(3);
+        v.addElement(4);
+        System.out.println(&quot;Capacity after four additions: &quot; + v.capacity());
+
+        v.addElement(5);
+        System.out.println(&quot;Current capacity: &quot; + v.capacity());
+
+        v.addElement(6);
+        v.addElement(7);
+        System.out.println(&quot;Current capacity: &quot; + v.capacity());
+
+        v.addElement(9);
+        v.addElement(10);
+        System.out.println(&quot;Current capacity: &quot; + v.capacity());
+
+        v.addElement(11);
+        v.addElement(12);
+
+        // Accessing first and last elements
+        System.out.println(&quot;First element: &quot; + v.firstElement());
+        System.out.println(&quot;Last element: &quot; + v.lastElement());
+
+        // Checking if vector contains a value
+        if (v.contains(3))
+            System.out.println(&quot;Vector contains 3.&quot;);
+
+        // Enumerate the elements in the vector
+        Enumeration&lt;Integer&gt; vEnum = v.elements();
+        System.out.println(&quot;\nElements in vector:&quot;);
+        while (vEnum.hasMoreElements())
+            System.out.print(vEnum.nextElement() + &quot; &quot;);
+        System.out.println();
+    }
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2025-12-16_at_5.27.13_PM.png" alt="Screenshot 2025-12-16 at 5.27.13 PM.png"></figure><hr><h1 id="3-more-utility-classes">#3 More Utility Classes</h1><h2 id="stringtokenizer">StringTokenizer</h2><p>The <code>*StringTokenizer*</code> class provides the first step in this parsing process, often called the <code>*lexer*</code> (lexical analyzer) or <code>*scanner*</code>. <code>*StringTokenizer*</code> implements the <code>*Enumeration*</code> interface. Therefore, given an input string, you can enumerate the individual tokens contained in it using StringTokenizer.</p><p>To use <code>*StringTokenizer*</code>, you specify an input string and a string that contains delimiters. Delimiters are characters that separate tokens. Each character in the delimiters string is considered a valid delimiter—for example, <code>*&quot;,;:&quot;*</code> sets the delimiters to a comma, semicolon, and colon.</p><p>The default set of delimiters consists of the whitespace characters: space, tab, form feed, newline, and carriage return.</p><p>The <code>*StringTokenizer*</code> constructors are shown here:</p><pre><code class="language-java">StringTokenizer(String str)
+StringTokenizer(String str, String delimiters)
+StringTokenizer(String str, String delimiters, boolean delimAsToken)</code></pre><pre><code class="language-java">// Demonstrate StringTokenizer.
+import java.util.StringTokenizer;
+class STDemo {
+
+	static String in = &quot;title=Java: The Complete Reference;&quot; +
+		&quot;author=Schildt;&quot; +
+		&quot;publisher=McGraw-Hill;&quot; +
+		&quot;copyright=2014&quot;;
+	
+	public static void main(String args[]) {
+		StringTokenizer st = new StringTokenizer(in, &quot;=;&quot;);
+		
+		while(st.hasMoreTokens()) {
+			String key = st.nextToken();
+			String val = st.nextToken();
+			System.out.println(key + &quot;\t&quot; + val);
+		}
+	}
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2026-01-17_at_7.37.48_PM.png" alt="Screenshot 2026-01-17 at 7.37.48 PM.png"></figure><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-3-i-o-collections-and-other-topics/Screenshot_2026-01-17_at_7.38.23_PM.png" alt="Screenshot 2026-01-17 at 7.38.23 PM.png"></figure>

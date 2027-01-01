@@ -40,17 +40,12 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# notion export source (octospace pipeline input)
-/docs/notion_notes
-/docs/notion_notes/**
-
 # raw university pages saved by scripts/collect_uot_program.py
 /docs/uot-program.json
 
-# octospace notes pipeline (generated)
-/content
-/notes/*
-/public/notes-assets/*
-# the bachelor's section is committed so that it is deployed
-!/notes/bachelor*
-!/public/notes-assets/bachelor
+# octospace notes pipeline: intermediate files only. The Notion export, the built
+# pages, their images and the manifest are committed so that the notes work on a
+# fresh clone and are deployed.
+/content/*
+!/content/migration-manifest.json
+/notes/assets

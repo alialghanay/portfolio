@@ -1,0 +1,146 @@
+<h1 id="lect1-introduction">Lect#1 Introduction</h1><p>A class defines the structure and behavior (data and code) that will be shared by a set of objects.</p><p>objects are sometimes referred to as instances of a class.</p><p>When you create a class, you will specify the code and data that constitute that class. Collectively, these elements are called members of the class. Specifically, the data defined by the class are referred to as <code>member variables</code> or <code>instance variables</code>. The code that operates on that data is referred to as <code>member methods</code> or just <code>methods</code>.</p><h1 id="class-fundamentals">Class Fundamentals</h1><p>Perhaps the most important thing to understand about a class is that it defines a new data type. Once defined, this new type can be used to create objects of that type!</p><p>Note: you will often see the two words <code>object</code> and <code>instance</code> used <strong>interchangeably.</strong></p><h2 id="the-general-form-of-a-class">The General Form of a Class</h2><pre><code class="language-java">class classname {
+	type instance-variable1;
+	type instance-variable2;
+		// ...
+	type instance-variableN;
+	type methodname1(parameter-list) {
+		// body of method
+	}
+	type methodname2(parameter-list) {
+		// body of method
+	}
+		// ...
+	type methodnameN(parameter-list) {
+		// body of method
+	}
+}</code></pre><h1 id="declaring-objects">Declaring Objects</h1><p>As just explained, when you create a class, you are creating a new data type. You can use this type to declare objects of that type. However, obtaining objects of a class is a two-step process:</p><ol><li>you must declare a variable of the class type. This variable does not define an object.</li></ol><p>Instead, it is simply a variable that can refer to an object.</p><ol><li>you must acquire an actual, physical copy of the object and assign it to that variable.</li></ol><h3 id="a-closer-look-at-new">A Closer Look at new</h3><p>As just explained, the new operator dynamically allocates memory for an object. It has this general form:</p><pre><code class="language-java">class-var = new classname ( );</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/Screenshot_2025-12-10_at_7.31.01_PM.png" alt="Screenshot 2025-12-10 at 7.31.01 PM.png"></figure><h3 id="assigning-object-reference-variables">Assigning Object Reference Variables</h3><pre><code class="language-java">Box b1 = new Box();
+Box b2 = b1;</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/Screenshot_2025-12-10_at_7.32.53_PM.png" alt="Screenshot 2025-12-10 at 7.32.53 PM.png"></figure><h2 id="constructors">Constructors</h2><blockquote>It Can Be Tedious To Initialize All of the Variables in a Class Each Time an Instance is Created.</blockquote><p>A <code>constructor</code> initializes an object immediately upon creation. It has the same name as the class in which it resides and is syntactically similar to a method. Once defined, the constructor is automatically called when the object is created, before the new operator completes. Constructors look a little strange because they have no return type, not even void. This is because the implicit return type of a class’ constructor is the class type itself.</p><h3 id="parameterized-constructors">Parameterized Constructors</h3><pre><code class="language-java">/*
+* Here, Box uses a parameterized constructor to
+* initialize the dimensions of a box.
+*/
+
+class Box {
+	double width;
+	double height;
+	double depth;
+	// This is the constructor for Box.
+	Box(double w, double h, double d) {
+		width = w;
+		height = h;
+		depth = d;
+	}
+	// compute and return volume
+	double volume() {
+		return width * height * depth;
+	}
+}</code></pre><h3 id="the-this-keyword">The <code>this</code> Keyword</h3><blockquote>This Can Be Used Inside any Method to refer to the Current Object.</blockquote><pre><code class="language-java">/*
+* Same, Box uses a parameterized constructor to
+* initialize the dimensions of a box. but this time using this keyword
+*/
+
+class Box {
+	double width;
+	double height;
+	double depth;
+	// This is the constructor for Box.
+	Box(double width, double height, double depth) {
+		this.width = width;
+		this.height = height;
+		this.depth = depth;
+	}
+	// compute and return volume
+	double volume() {
+		return width * height * depth;
+	}
+}</code></pre><h3 id="using-objects-as-parameters">Using Objects as Parameters:</h3><pre><code class="language-java">// Objects may be passed to methods.
+class Test {
+	int a, b;
+	Test(int i, int j) {
+		a = i;
+		b = j;
+	}
+	// return true if o is equal to the invoking object
+	boolean equalTo(Test o) {
+		if(o.a == a &amp;&amp; o.b == b) return true;
+		else return false;
+	}
+}
+class PassOb {
+	public static void main(String args[]) {
+		Test ob1 = new Test(100, 22);
+		Test ob2 = new Test(100, 22);
+		Test ob3 = new Test(-1, -1);
+		System.out.println(&quot;ob1 == ob2: &quot; + ob1.equalTo(ob2));
+		System.out.println(&quot;ob1 == ob3: &quot; + ob1.equalTo(ob3));
+	}
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/Screenshot_2025-12-10_at_7.51.24_PM.png" alt="Screenshot 2025-12-10 at 7.51.24 PM.png"></figure><h3 id="using-command-line-arguments">Using Command-Line Arguments</h3><blockquote>Sometimes you will want to pass information into a program when you run it. This is accomplished by passing command-line arguments to <code>main()</code>.</blockquote><pre><code class="language-java">// Display all command-line arguments.
+class CommandLine {
+	public static void main(String args[]) {
+		for(int i=0; i&lt;args.length; i++)
+		System.out.println(&quot;args[&quot; + i + &quot;]: &quot; + args[i]);
+	}
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/Screenshot_2025-12-10_at_8.21.05_PM.png" alt="Screenshot 2025-12-10 at 8.21.05 PM.png"></figure><h1 id="packages-and-interfaces">Packages and Interfaces</h1><h2 id="packages">Packages</h2><blockquote>To create a package is quite easy: simply include a package command as the first statement in a Java source file.</blockquote><p>This is the general form of the package statement:</p><pre><code class="language-java">package pkg;</code></pre><h2 id="finding-packages-and-classpath">Finding Packages and CLASSPATH</h2><p>As just explained, packages are mirrored by directories. This raises an important question: How does the Java run-time system know where to look for packages that you create? The answer has three parts.</p><ol><li>by default, the Java run-time system uses the current working directory as its starting point. Thus, if your package is in a subdirectory of the current directory, it will be found.</li><li>you can specify a directory path or paths by setting the<code>CLASSPATH</code> environmental variable.</li><li>you can use the <code>-classpath</code> option with java and <code>javac</code> to specify the path to your classes.</li></ol><p>must simply specify the path to <code>MyPack</code>. For example, in a Windows environment, if the path to <code>MyPack</code> is</p><pre><code class="language-java">C:\MyPrograms\Java\MyPack</code></pre><p>then the <code>class path</code> to <code>MyPack</code> is</p><pre><code class="language-java">C:\MyPrograms\Java</code></pre><h2 id="interfaces">Interfaces</h2><p>Using the keyword <code>interface</code>, you can fully <code>abstract</code> a class’ <code>interface</code> from its implementation. That is, using <code>interface</code>, you can specify what a class must do, but not how it does it. Interfaces are syntactically similar to classes, but they lack <code>instance variables</code>, and, as a general rule, their <code>methods</code> are declared without any body. In practice, this means that you can define interfaces that don’t make assumptions about how they are implemented. Once it is defined, any number of classes can implement an <code>interface</code>. Also, one class can implement any number of interfaces.</p><h3 id="defining-an-interface">Defining an Interface</h3><p>An interface is defined much like a class. This is a simplified general form of an interface:</p><pre><code class="language-java">access interface name {
+	return-type method-name1(parameter-list);
+	return-type method-name2(parameter-list);
+	type final-varname1 = value;
+	type final-varname2 = value;
+	//...
+	return-type method-nameN(parameter-list);
+	type final-varnameN = value;
+}</code></pre><h2 id="multiple-inheritance-issues">Multiple Inheritance Issues</h2><p>As explained earlier in this book, Java does not support the multiple inheritance of classes. Now that an interface can include default methods, you might be wondering if an interface can provide a way around this restriction. The answer is, essentially, <strong>no</strong>.</p><h1 id="encapsulation-access-modifiers">Encapsulation (<strong>Access Modifiers</strong>)</h1><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/Screenshot_2025-12-10_at_6.10.57_PM.png" alt="Screenshot 2025-12-10 at 6.10.57 PM.png"></figure><table><thead><tr><th><strong>Keyword</strong></th><th>Visible within Same <strong>Class</strong></th><th><strong>Visible within Same Package</strong></th><th><strong>Visible within Subclasses (Different Package)</strong></th><th><strong>Visible to the World (Different Package)</strong></th></tr></thead><tbody><tr><td><strong>`default`</strong></td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr><tr><td><strong>`private`</strong></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr><tr><td><strong>`protected`</strong></td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr><tr><td><strong>`public`</strong></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr></tbody></table><h1 id="inheritance">Inheritance</h1><blockquote>To inherit a class, you simply incorporate the definition of one class into another by using the <code>extends</code> keyword.</blockquote><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/Screenshot_2025-12-10_at_6.48.08_PM.png" alt="Screenshot 2025-12-10 at 6.48.08 PM.png"></figure><aside class="callout callout-tip"><span class="callout-emoji">💡</span><strong class="callout-title">💡</strong><div class="callout-body">Note:
+you can use <code>super</code> to Call Superclass Constructors,
+A subclass can call a constructor defined by its superclass by use of the following form of <code>super</code>:
+``<code>java
+super(arg-list);
+</code>``</div></aside><h1 id="polymorphism-overloading-methods">Polymorphism (Overloading Methods)</h1><p>In Java, it is possible to define two or more methods within the same class that share the same name, as long as their parameter declarations are different. When this is the case, the methods are said to be overloaded, and the process is referred to as method overloading. Method overloading is one of the ways that Java supports polymorphism.</p><h2 id="method-overriding">Method Overriding</h2><p>In a class hierarchy, when a method in a subclass has the same name and type signature as a method in its superclass, then the method in the subclass is said to override the method in the superclass. When an overridden method is called from within its subclass, it will always refer to the version of that method defined by the subclass. The version of the method defined by the superclass will be hidden. Consider the following:</p><pre><code class="language-java">// Method overriding.
+class A {
+	int i, j;
+	A(int a, int b) {
+		i = a;
+		j = b;
+	}
+	// display i and j
+	void show() {
+		System.out.println(&quot;i and j: &quot; + i + &quot; &quot; + j);
+	}
+}
+
+class B extends A {
+	int k;
+	B(int a, int b, int c) {
+		super(a, b);
+		k = c;
+	}
+	// display k – this overrides show() in A
+	void show() {
+		System.out.println(&quot;k: &quot; + k);
+	}
+}
+
+class Override {
+	public static void main(String args[]) {
+		B subOb = new B(1, 2, 3);
+		subOb.show(); // this calls show() in B
+	}
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/Screenshot_2025-12-10_at_8.20.21_PM.png" alt="Screenshot 2025-12-10 at 8.20.21 PM.png"></figure><h1 id="abstraction-abstract-classes">Abstraction (Abstract Classes)</h1><p>There are situations in which you will want to define a superclass that declares the structure of a given abstraction without providing a complete implementation of every method.</p><pre><code class="language-java">// A Simple demonstration of abstract.
+abstract class A {
+	abstract void callme();
+	// concrete methods are still allowed in abstract classes
+	void callmetoo() {
+		System.out.println(&quot;This is a concrete method.&quot;);
+	}
+}
+
+class B extends A {
+	void callme() {
+		System.out.println(&quot;B&#39;s implementation of callme.&quot;);
+	}
+}
+
+class AbstractDemo {
+	public static void main(String args[]) {
+		B b = new B();
+		b.callme();
+		b.callmetoo();
+	}
+}</code></pre><p><strong>in the lecture prof. mention</strong></p><p><a href="/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/first-sheet">First Sheet</a></p><p><a href="/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-1-introduction/exercises-in-o0">Exercises in O0</a></p>

@@ -1,0 +1,141 @@
+<h1 id="multiple-threads-sheet">Multiple Threads Sheet</h1><p>Objects provide a way to divide program up into independent sections often. there is also a need to turn a program into separate, independently-running subtasks.</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/multiple-threads-sheet/Screenshot_2025-12-16_at_1.52.20_PM.png" alt="Screenshot 2025-12-16 at 1.52.20 PM.png"></figure><p>Each of these independent subtasks is called a &#39;thread&quot;, and can be programmed as if each thread runs but itself and has the CPU to itself. Some underlying mechanism is actually dividing the CPU time for the tasks, but in general, the programmer does not have to think about it, which makes programming with multiple threads a much easier task.</p><p>Some definitions are useful at this point. A &quot;process&#39; is a self-contained running program with its own address space. A &#39;multitasking&#39; operating system is capable of running more than one process at a time, while making it look like all tasks are running concurrently, but in fact each one is periodically given some CPU time.</p><p>A thread is a sequential flow of control within a process. A single process can thus have multiple concurrently executing threads.</p><p>There are many possible uses for multithreading, but in general, part of the program will be tied to a particular event or resource, and ideally, other parts of the program would not want to wait for another part to complete. So a thread is associated with the use of the event or resource and let it run independently of the main program.</p><p>The value of a multithreaded environment is best understood in contrast with its counterpart. Single-threaded systems use an &#39;event loop&#39; approach with &#39;polling&quot;. In this model, a single thread of control runs in an infinite 1oop, polling a single event queue to decide what to do next. Once the polling mechanism returns with, say, a signal that a button has been pressed, then the event loop dispatches control to the appropriate event handler. Until this event handler returns, nothing else can happen in the system. This wastes CPU time. It can result in one part of a program dominating the system and preventing any other events from being processed. In general, in a single-threaded environment, when a thread &quot;blocks&quot; (that is suspends execution because it is waiting for some resource, the entire program stops running.</p><p>The benefit of multithreading is that the main loop/polling mechanism is eliminated. One thread can pause without stopping other parts of the program.</p><p>Threads can exist in several states:</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/multiple-threads-sheet/Screenshot_2025-12-16_at_1.55.49_PM.png" alt="Screenshot 2025-12-16 at 1.55.49 PM.png"></figure><p>At any time, a thread is said to be in one of several thread state&quot; as indicated on the diagram.</p><p>Assume that a thread has just been created and is in the &#39;Born&#39; state. The thread remains in this state until the thread&#39;s start method is called; this causes the thread to enter the Ready state. The highest-priority ready thread enters the Running&#39; state when the system assigns the CPU to begin execution of the thread. A thread enters the «Terminated&#39; state when its run method completes, or when the stop method called for it a &#39;Terminated state thread will eventually be disposed of by the system.</p><p>One common way for a &quot;Running&#39; thread to enter the &quot;Blocked&quot; state is when the thread issues an input/output request. In this case, a &#39;Blocked&#39; thread transfers to the Ready state when the I/O it is witaing for completes. A &quot;Blocked&#39; thread cannot use the CPU even if it is available.</p><p>When a &quot;Running&#39; thread&#39;s sleep method is called, that thread enters the / Sleeping&#39; state. A&quot;Sleeping&#39; thread transfers to the &#39;Ready&quot; state after the designated sleep time expires. A Sleeping&#39; thread cannot use the CPU even if it is available.</p><p>When a &quot;Running&#39; thread&#39;s suspend method is called, that thread enters the Suspend&quot; state. A Suspended thread transfers to the &quot;Ready&#39; state when its resume method is called by another thread. A &#39;Suspended&#39; thread cannot use a CPU even if one is available.</p><p>When a Running&#39; thread calls wait the thread enters the Waiting&#39; state where it waits in a queue associated with a particular object on which wait was called. The first thread in the Waiting&#39; queue for a particular object transfers to the &quot;Ready&quot; state on a call to notify issued by another thread associated with that object. Every thread in the Waiting&#39; queue for a given object transfers to the &quot;Ready&quot; state on a call to notifyAll by another thread associated with that object.</p><p>A thread enters the &quot;Terminated&quot; state when its run method completes or its stop method is called.</p><h3 id="thread-priorities">Thread Priorities</h3><p>A priority assign to each thread determines how that thread should be treated with respect to the others. Thread priorities are integers that specify the relative priority of one thread to another. A thread&#39;s priority is used to decide when to switch from one running thread to the next. This is called a context switch.</p><p>The rules, which govern context switching, are:</p><p>a thread can voluntarily give up the CPU. This done by explicitly yielding, sleeping, or blocking on pending I/O. In this scenario, all other threads are examined, and the highest-priority thread that is ready to run is given the CPU.</p><p>a thread can be pre-empted by a higher-priority thread, In this case, a low-priority thread that does not yield the CPU is simply pre-empted, no matter what it is doing, by a higher-priority thread. Basically, as soon as a higher-priority thread wants to run, it will. This is called preemptive multitasking”.</p><p>In case where two threads with the same priority are competing for the CPU, they are usually time-sliced automatically in round-robin fashion.</p><p>It is the job of the scheduler to keep a highest-priority thread running at all times, and if several equal priority threads need to run, operates a time-slice algorithm.</p><p>An illustration of Thread Priority Scheduling:</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/multiple-threads-sheet/Screenshot_2025-12-16_at_2.01.59_PM.png" alt="Screenshot 2025-12-16 at 2.01.59 PM.png"></figure><pre><code class="language-java">// Use of Multiple Threads Printing at Different Intervals
+public class PrintTest {
+
+    public static void main( String args []) {
+        PrintThread thread1, thread2, thread3, thread4;
+
+        thread1 = new PrintThread();
+        thread2 = new PrintThread();
+        thread3 = new PrintThread();
+        thread4 = new PrintThread();
+
+        thread1.start ();
+        thread2.start();
+        thread3.start();
+        thread4.start ();
+    }
+}
+
+class PrintThread extends Thread {
+    int sleepTime;
+    // PrintThread constructor assigns name to thread
+    // by calling Thread constructor.-
+    public PrintThread() {
+        // sleep between 0 and 5 seconds
+        sleepTime = (int) (Math.random() * 5000);
+        System.out.println(&quot;Name:&quot; + getName() +&quot;; sleep: &quot; + sleepTime);
+    }
+
+    // execute the thread
+    public void run() {
+        //put thread to sleep for random interval try
+        try {
+            Thread.sleep(sleepTime);
+
+        } catch (InterruptedException exception) {
+            System.err.println(exception.toString());
+        }
+        // print thread name
+        System.out.println(getName());
+    }
+}
+</code></pre><p>The output is:</p><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/multiple-threads-sheet/Screenshot_2025-12-16_at_2.27.24_PM.png" alt="Screenshot 2025-12-16 at 2.27.24 PM.png"></figure><p>Class <code>PrintThread</code> - which inherits from Thread - consists of instance variable sleepTime, a constract and a run method. Variable sleepTime stores a random integer value chosen when a PrintThread obj is constructed. Each PrintThread object sleeps for the amount of time specified by sleepTime then outputs its name.</p><p>The Print Thread constructor initialises sleepTime tola tandom integer between and and 5000(0 to 5 seconds). Then, the name of the thread and the value of sleepTime are output to show the values for the particular PrintThread being constructed. The default constructor of class Thread automatically creates a name of the form Thread for each PrinThread object. The value of # begins from 1 for the first thread created and is incremented by one each time.</p><p>When a PrintThread&#39;s start method (inherited from Thread) is invked, the Print Thread object enters the ready state. When the system assigns the CPU to the Print Thread object, it enters the running state and its nin method begins execution. Method run invokes the sleep method that immediately puts the object into a sleeping state. When the object awakets, it is placed into the ready state again until it is assigned the CPU. When the PrintThread object enters the running state again, it outputs its name, its run method terminates and the thread object enter the terminated state:</p><p>Note the sleep method can throw an InterruptedException, therefore sleep must be called in a try block.</p><p>Class PrintTest&#39;s main method instaiates four Print Thread objects and invokes the Thread class start method on each one to place all four Print Thread objects in a ready state.</p><p>Note the program terminates execution when the last PrintThread awakens and prints its name.</p><h3 id="thread-synchronization">Thread Synchronization</h3><p>Since multithreading introduces an asynchronous behaviour to a program, there has to be a way to enforce synchronism when required.</p><p>For example, if two threads need to communicate in order to share data, there must be a way to ensure that they do not conflict with one another (ie one thread must be prevented from writing data while the other thread is in the middle of reading it ).</p><p>A mechanism for controlling synchronisation is called a &quot;monitor&quot;. A monitor can hold only one thread, and once a thread enters the monitor, all other threads must wait until the first exits.</p><p>Each object has its own implicit monitor that is automatically entered when one of the objects synchronised methods is called. Once athread is inside a synchronised method, no other thread can call any other synchronised methodion the same object. This enables clear and concise multithreaded programs to be developed.</p><pre><code class="language-java">// This program is not synchronized.
+class Callme {
+	void call(String msg) {
+		System.out.print(&quot;[&quot; + msg);
+		try {
+			Thread.sleep(1000);
+		} catch(InterruptedException e) {
+			System.out.println(&quot;Interrupted&quot;);
+		}
+		System.out.println(&quot;]&quot;);
+	}
+}
+
+class Caller implements Runnable {
+	
+	String msg;
+	Callme target;
+	Thread t;
+	
+	public Caller(Callme targ, String s) {
+		target = targ;
+		msg = s;
+		t = new Thread(this);
+		t.start();
+	}
+	
+	public void run() {
+		target.call(msg);
+	}
+}
+
+class Synch {
+	
+	public static void main(String args[]) {
+		Callme target = new Callme();
+		Caller ob1 = new Caller(target, &quot;Hello&quot;);
+		Caller ob2 = new Caller(target, &quot;Synchronized&quot;);
+		Caller ob3 = new Caller(target, &quot;World&quot;);
+		
+		// wait for threads to end
+		try {
+			ob1.t.join();
+			ob2.t.join();
+			ob3.t.join();
+		} catch(InterruptedException e) {
+			System.out.println(&quot;Interrupted&quot;);
+		}
+		
+	}
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_11.52.53_AM.png" alt="Screenshot 2025-12-15 at 11.52.53 AM.png"></figure><pre><code class="language-java">// This program is synchronized.
+class Callme {
+
+    synchronized void call(String msg) {
+        System.out.print(&quot;[&quot; + msg);
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            System.out.println(&quot;Interrupted&quot;);
+        }
+        System.out.println(&quot;]&quot;);
+    }
+}
+
+class Caller implements Runnable {
+
+    String msg;
+    Callme target;
+    Thread t;
+
+    public Caller(Callme targ, String s) {
+        target = targ;
+        msg = s;
+        t = new Thread(this);
+        t.start();
+    }
+
+    public void run() {
+        target.call(msg);
+    }
+}
+
+class Synch {
+
+    public static void main(String args[]) {
+        Callme target = new Callme();
+
+        Caller ob1 = new Caller(target, &quot;Hello&quot;);
+        Caller ob2 = new Caller(target, &quot;Synchronized&quot;);
+        Caller ob3 = new Caller(target, &quot;World&quot;);
+
+        // wait for threads to end
+        try {
+            ob1.t.join();
+            ob2.t.join();
+            ob3.t.join();
+        } catch (InterruptedException e) {
+            System.out.println(&quot;Interrupted&quot;);
+        }
+    }
+}</code></pre><figure><img src="/notes-assets/mssd/volume-i-the-foundation-of-the-craft/advanced-programing/lect-2-multithreaded-programming/Screenshot_2025-12-15_at_12.00.27_PM.png" alt="Screenshot 2025-12-15 at 12.00.27 PM.png"></figure>
