@@ -45,7 +45,14 @@
     "portraitAlt": "Portrait of Ali Mohammed Al-Ghanay",
     "headline": "I'm Ali, a software developer from Tripoli, living in Malta.",
     "aboutMe": "More about me",
-    "location": "St Julian's, Malta"
+    "location": "St Julian's, Malta",
+    "map": {
+      "tripoli": "Tripoli",
+      "malta": "St Julian's",
+      "distance": "357 km",
+      "sea": "Mediterranean Sea",
+      "north": "N"
+    }
   },
   "Projects": {
     "eyebrow": "Selected Work",
@@ -71,7 +78,7 @@
     "moreWork": "More work"
   },
   "Experience": {
-    "eyebrow": "Career Path",
+    "eyebrow": "The route so far",
     "title": "Experience",
     "description": "A blend of entrepreneurship, commercial product development, teaching, and professional web development."
   },
@@ -113,14 +120,26 @@
     "documentAria": "View {title} document"
   },
   "Notes": {
-    "teaserTitle": "Lecture Notes & Knowledge Base",
+    "teaserTitle": "My lecture notes, in two ledgers",
     "teaserBody": "Study guides, reference materials, and deep dives from my university courses and side research — organized for quick lookup and long-form reading.",
     "browse": "Browse notes",
     "title": "Notes",
     "empty": "No note collections available yet.",
     "home": "Notes home",
     "breadcrumb": "Breadcrumb",
-    "sections": "{count, plural, one {# section} other {# sections}}"
+    "sections": "{count, plural, one {# section} other {# sections}}",
+    "books": {
+      "bachelor": {
+        "title": "The Apprentice's Ledger",
+        "degree": "Bachelor's notes",
+        "inside": "Before the mastery, there was the apprenticeship."
+      },
+      "mssd": {
+        "title": "Ledger of Digital Artifice",
+        "degree": "Master's notes",
+        "inside": "Hands off my secrets."
+      }
+    }
   },
   "Contact": {
     "eyebrow": "Get In Touch",
